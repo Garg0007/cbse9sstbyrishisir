@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Class 9 CBSE Social Science (New Syllabus 2026–27) | Gyanu AI By Rishi Sir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;600;700;800;900&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #14050c;
+    --bg-maroon: #2a0a18;
+    --card-bg: rgba(48, 12, 28, 0.92);
+    --card-border: rgba(251, 191, 36, 0.4);
+    --gold: #fbbf24;
+    --gold-light: #fef08a;
+    --amber: #f59e0b;
+    --green: #22c55e;
+    --text-main: #fffbeb;
+    --text-muted: #e5c6cf;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+  }
+
+  @media print {
+    body { display: none !important; }
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100%;
+    font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+    background: radial-gradient(circle at 50% 14%, #4a122a 0%, #240814 55%, #12040a 100%);
+    color: var(--text-main);
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar { height: 6px; width: 6px; }
+  ::-webkit-scrollbar-track { background: rgba(20, 5, 12, 0.7); }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #d97706, #fbbf24); border-radius: 999px; }
+
+  /* Sticky Navbar */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: linear-gradient(135deg, rgba(28, 6, 16, 0.96), rgba(66, 15, 37, 0.94));
+    backdrop-filter: blur(14px);
+    border-bottom: 1.5px solid rgba(251, 191, 36, 0.45);
+    padding: 10px 18px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.48);
+  }
+  .nav-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand-logo {
+    width: 44px; height: 44px; border-radius: 13px;
+    background: rgba(251, 191, 36, 0.16);
+    border: 1.5px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 0 18px rgba(251, 191, 36, 0.28);
+  }
+  .brand-text h1 { font-size: 1.02rem; font-weight: 800; color: var(--gold-light); line-height: 1.2; }
+  .brand-text p { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; }
+
+  .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .nav-pill {
+    background: rgba(251, 191, 36, 0.14);
+    border: 1.2px solid rgba(251, 191, 36, 0.48);
+    color: var(--gold-light);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .nav-pill.wa-btn {
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    color: #ffffff;
+    border-color: #86efac;
+  }
+
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 20px 16px 46px;
+  }
+
+  /* Hero Banner */
+  .hero {
+    background: linear-gradient(135deg, rgba(78, 18, 44, 0.92), rgba(26, 6, 15, 0.96));
+    border: 1.8px solid rgba(251, 191, 36, 0.48);
+    border-radius: 26px;
+    padding: 26px 24px;
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 20px;
+    align-items: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  }
+  .syllabus-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(251, 191, 36, 0.18);
+    border: 1.2px solid var(--gold);
+    color: var(--gold-light);
+    font-size: 0.73rem;
+    font-weight: 800;
+    padding: 4px 13px;
+    border-radius: 999px;
+    margin-bottom: 11px;
+  }
+  .hero h2 {
+    font-size: clamp(1.38rem, 3vw, 2.05rem);
+    font-weight: 900;
+    line-height: 1.25;
+    margin-bottom: 8px;
+    background: linear-gradient(90deg, #ffffff, #fef08a, #fbbf24);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .stat-box {
+    background: rgba(16, 4, 10, 0.72);
+    border: 1.2px solid rgba(251, 191, 36, 0.34);
+    border-radius: 16px;
+    padding: 13px 10px;
+    text-align: center;
+  }
+  .stat-box strong { display: block; font-size: 1.25rem; font-weight: 900; color: var(--gold-light); }
+  .stat-box span { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; }
+
+  /* 3-Step Studio Launcher Cards */
+  .section-title {
+    font-size: 1.04rem;
+    font-weight: 800;
+    color: var(--gold-light);
+    margin: 22px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .studio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .studio-card {
+    background: linear-gradient(160deg, rgba(66, 15, 37, 0.94), rgba(22, 5, 13, 0.98));
+    border: 1.6px solid rgba(251, 191, 36, 0.42);
+    border-radius: 20px;
+    padding: 18px 16px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .studio-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold-light);
+    box-shadow: 0 14px 32px rgba(245, 158, 11, 0.28);
+  }
+  .studio-card.soon-card { border-style: dashed; opacity: 0.76; cursor: default; }
+  .studio-card.soon-card:hover { transform: none; box-shadow: none; }
+
+  .step-tag {
+    align-self: flex-start;
+    font-size: 0.66rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(251, 191, 36, 0.16);
+    color: var(--gold-light);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+  }
+  .sc-ico { font-size: 2rem; }
+  .studio-card h3 { font-size: 1rem; font-weight: 800; color: #fffbeb; }
+  .studio-card p { font-size: 0.76rem; color: var(--text-muted); line-height: 1.45; flex: 1; }
+  .sc-cta { font-size: 0.78rem; font-weight: 800; color: var(--gold-light); margin-top: 4px; }
+
+  /* 2-Book Switcher */
+  .book-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .book-tab {
+    background: rgba(42, 10, 24, 0.85);
+    border: 1.6px solid rgba(251, 191, 36, 0.34);
+    border-radius: 18px;
+    padding: 14px 16px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text-muted);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .book-tab .b-ico { font-size: 1.8rem; }
+  .book-tab strong { display: block; font-size: 0.96rem; color: #ffffff; }
+  .book-tab small { font-size: 0.74rem; color: var(--gold); }
+  .book-tab.active {
+    background: linear-gradient(135deg, #d97706, #fbbf24);
+    border-color: #fef08a;
+    box-shadow: 0 10px 26px rgba(245, 158, 11, 0.36);
+  }
+  .book-tab.active strong, .book-tab.active small { color: #1c0711; }
+
+  /* Subject Filter Pills */
+  .filter-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .fp-btn {
+    background: rgba(34, 8, 20, 0.88);
+    border: 1.2px solid rgba(251, 191, 36, 0.32);
+    color: var(--text-muted);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .fp-btn.active {
+    background: linear-gradient(135deg, #9d174d, #e11d48);
+    color: #ffffff;
+    border-color: #fef08a;
+  }
+
+  /* Chapter Cards Grid */
+  .chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .ch-card {
+    background: linear-gradient(160deg, rgba(58, 14, 33, 0.92), rgba(20, 5, 12, 0.96));
+    border: 1.4px solid rgba(251, 191, 36, 0.32);
+    border-radius: 18px;
+    padding: 15px 15px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .ch-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+
+  .ch-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .ch-num {
+    font-size: 0.7rem; font-weight: 800; color: var(--gold-light);
+    background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.42);
+    padding: 2px 9px; border-radius: 999px;
+  }
+  .sub-tag {
+    font-size: 0.67rem; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08); color: var(--text-muted); border: 1px solid rgba(251, 191, 36, 0.25);
+  }
+  .ch-card h4 { font-size: 0.9rem; font-weight: 700; color: #fffbeb; line-height: 1.38; min-height: 40px; }
+
+  .ch-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: auto;
+  }
+  .mini-act {
+    background: rgba(20, 5, 12, 0.72);
+    border: 1px solid rgba(251, 191, 36, 0.32);
+    color: var(--gold-light);
+    padding: 6px 4px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .mini-act:hover { background: rgba(251, 191, 36, 0.24); border-color: var(--gold-light); }
+  .mini-act.done { background: rgba(21, 128, 61, 0.42); border-color: #4ade80; color: #bbf7d0; }
+
+  .footer {
+    text-align: center;
+    padding: 18px 14px;
+    margin-top: 28px;
+    background: rgba(16, 4, 10, 0.9);
+    border-top: 1px solid rgba(251, 191, 36, 0.25);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .footer strong { color: var(--gold-light); }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .studio-grid { grid-template-columns: repeat(2, 1fr); }
+    .chapter-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .book-tabs, .chapter-grid { grid-template-columns: 1fr; }
+    .hero { padding: 20px 16px; }
+  }
+
+  /* Domain Lock Screen */
+  .lock-screen {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #12040a;
+    color: #fffbeb;
+    padding: 24px;
+    text-align: center;
+  }
+  .lock-card {
+    background: #2a0a18;
+    border: 2px solid #ef4444;
+    border-radius: 22px;
+    padding: 32px 24px;
+    max-width: 480px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  }
+  .lock-card h1 { color: #f87171; font-size: 1.4rem; margin-bottom: 10px; }
+  .lock-card p { color: #e5c6cf; font-size: 0.92rem; margin-bottom: 12px; line-height: 1.5; }
+
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-logo">🏛️</div>
+      <div class="brand-text">
+        <h1>Gyanu AI By Rishi Sir</h1>
+        <p>Class 9 CBSE Social Science • Smart Study Portal</p>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <span class="nav-pill">🆕 New Syllabus 2026–27</span>
+      <a href="https://wa.me/919251477188?text=Hello%20Rishi%20Sir!%20I%20am%20using%20Class%209%20CBSE%20SST%20Portal." target="_blank" rel="noopener noreferrer" class="nav-pill wa-btn">💬 WhatsApp: 9251477188</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div>
+      <span class="syllabus-badge">✨ UPDATED NCERT / CBSE 2026–27 • 2 INTEGRATED BOOKS</span>
+      <h2>Class 9 Social Science — Smart Study Hub</h2>
+      <p>नए CBSE 2026–27 सिलेबस (<em>Understanding Society: India and Beyond — Part 1 &amp; Part 2</em>) के सभी 15 अध्यायों की संपूर्ण तैयारी — <strong>ऑडियो पॉडकास्ट</strong>, <strong>750 3D फ्लैश कार्ड्स</strong>, <strong>750 लाइव क्विज़</strong> और <strong>इंटरैक्टिव मैप लैब</strong> के साथ।</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-box"><strong>2</strong><span>Books (Part 1 &amp; 2)</span></div>
+      <div class="stat-box"><strong>15</strong><span>Chapters</span></div>
+      <div class="stat-box"><strong>1,500+</strong><span>Cards &amp; Quiz Qs</span></div>
+    </div>
+  </section>
+
+  <!-- 3-Step Learning Studios -->
+  <h3 class="section-title">🚀 4-in-1 Smart Learning Studios</h3>
+  <section class="studio-grid">
+    <a href="audio.html" class="studio-card">
+      <span class="step-tag">STEP 1 • LISTEN</span>
+      <div class="sc-ico">🎧</div>
+      <h3>Audio Podcasts</h3>
+      <p>सभी 15 अध्यायों के स्पष्ट ऑडियो पॉडकास्ट — स्पीड कंट्रोल (0.75x–2x) और प्रगति ट्रैकर के साथ।</p>
+      <span class="sc-cta">पॉडकास्ट सुनें ➔</span>
+    </a>
+
+    <a href="fcards.html" class="studio-card">
+      <span class="step-tag">STEP 2 • RECALL</span>
+      <div class="sc-ico">🃏</div>
+      <h3>3D Flash Cards</h3>
+      <p>750 फ्लैश कार्ड्स • 2-बटन एक्टिव रिकॉल (याद हो गया + फिर से पढ़ें), स्वाइप और ऑटो-वॉइस।</p>
+      <span class="sc-cta">फ्लैश कार्ड्स खोलें ➔</span>
+    </a>
+
+    <a href="quiz.html" class="studio-card">
+      <span class="step-tag">STEP 3 • TEST</span>
+      <div class="sc-ico">🎯</div>
+      <h3>CBSE Live Quiz</h3>
+      <p>750 प्रश्न (एक बार में एक प्रश्न) • Skip Now, 50-50 लाइफलाइन और Practice/Exam मोड।</p>
+      <span class="sc-cta">क्विज़ शुरू करें ➔</span>
+    </a>
+
+    <a href="map.html" class="studio-card">
+      <span class="step-tag">STEP 4 • MAP LAB</span>
+      <div class="sc-ico">🗺️</div>
+      <h3>CBSE Map Work Lab</h3>
+      <p>असली भारत GeoJSON नक्शा • 20 प्रमुख CBSE स्थल, वॉइस गाइड व Locate &amp; Label टेस्ट।</p>
+      <span class="sc-cta">मैप लैब खोलें ➔</span>
+    </a>
+  </section>
+
+  <!-- 2-Book Switcher -->
+  <h3 class="section-title">📚 Choose Your Book (2026–27 Syllabus)</h3>
+  <section class="book-tabs">
+    <button class="book-tab active" id="btnPart1" onclick="switchBook('part1')">
+      <span class="b-ico">📘</span>
+      <div>
+        <strong>Book-1 (Part 1) — Understanding Society</strong>
+        <small>9 Chapters • Introduction, Geography, History, Polity &amp; Economics</small>
+      </div>
+    </button>
+    <button class="book-tab" id="btnPart2" onclick="switchBook('part2')">
+      <span class="b-ico">📗</span>
+      <div>
+        <strong>Book-2 (Part 2) — India &amp; Beyond</strong>
+        <small>6 Chapters • Oceans, Life, Medieval History, Governance &amp; Startups</small>
+      </div>
+    </button>
+  </section>
+
+  <!-- Subject Filter Pills -->
+  <section class="filter-pills">
+    <button class="fp-btn active" id="f_all" onclick="setFilter('all')">📚 All Subjects</button>
+    <button class="fp-btn" id="f_geo" onclick="setFilter('geo')">🌍 Geography</button>
+    <button class="fp-btn" id="f_his" onclick="setFilter('his')">🏛️ History</button>
+    <button class="fp-btn" id="f_pol" onclick="setFilter('pol')">⚖️ Political Science</button>
+    <button class="fp-btn" id="f_eco" onclick="setFilter('eco')">💰 Economics</button>
+  </section>
+
+  <!-- Chapters Grid -->
+  <section class="chapter-grid" id="chapterGrid"></section>
+</main>
+
+<footer class="footer">
+  © 2026 <strong>Gyanu AI By Rishi Sir</strong> • Class 9 CBSE Social Science (New 2-Book Syllabus) • WhatsApp: 9251477188
+</footer>
+
+<script>
+/* ==================== DOMAIN LOCK SECURITY ==================== */
+(function enforceDomainLock() {
+  const allowedDomains = [
+    'cbse9sstbyrishisir.vercel.app',
+    'www.cbse9sstbyrishisir.vercel.app',
+    'localhost',
+    '127.0.0.1'
+  ];
+  const currentHost = window.location.hostname.toLowerCase();
+  if (!allowedDomains.includes(currentHost)) {
+    document.body.innerHTML = `
+      <div class="lock-screen">
+        <div class="lock-card">
+          <h1>🔒 Unauthorized Copy Detected</h1>
+          <p>This educational web application is protected and authorized to run only on the official <strong>GYANU AI by Rishi Sir</strong> portal (<strong>cbse9sstbyrishisir.vercel.app</strong>).</p>
+          <p style="font-size:0.82rem;color:#fbbf24;margin-top:16px;">© 2026 Gyanu AI by Rishi Sir. All Rights Reserved.</p>
+        </div>
+      </div>
+    `;
+    throw new Error('Unauthorized Domain');
+  }
+})();
+
+/* ==================== FULL SOURCE-CODE SAFETY SHIELD ==================== */
+(function(){
+  const block = e => { e.preventDefault(); e.stopPropagation(); return false; };
+  document.addEventListener('contextmenu', block);
+  document.addEventListener('dragstart', block);
+  document.addEventListener('selectstart', block);
+  document.addEventListener('copy', block);
+  document.addEventListener('cut', block);
+  document.addEventListener('keydown', e => {
+    const k = (e.key || '').toLowerCase();
+    if (
+      e.key === 'F12' || e.keyCode === 123 ||
+      ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c', 'k'].includes(k)) ||
+      ((e.ctrlKey || e.metaKey) && ['u', 's', 'p', 'c', 'a', 'x'].includes(k))
+    ) {
+      return block(e);
+    }
+  }, true);
+})();
+
+const BOOKS = {
+  part1: [
+    { num: 1, name: "Understanding Social Science", tag: "pol", tagLabel: "⚖️ Introduction" },
+    { num: 2, name: "Shaping of the Earth's Surface", tag: "geo", tagLabel: "🌍 Geography" },
+    { num: 3, name: "Atmosphere and Climate", tag: "geo", tagLabel: "🌍 Geography" },
+    { num: 4, name: "Early Humans and Beginning of Civilisation", tag: "his", tagLabel: "🏛️ History" },
+    { num: 5, name: "State and Society up to 1000 CE", tag: "his", tagLabel: "🏛️ History" },
+    { num: 6, name: "Democracy", tag: "pol", tagLabel: "⚖️ Political Science" },
+    { num: 7, name: "Elections", tag: "pol", tagLabel: "⚖️ Political Science" },
+    { num: 8, name: "Building Blocks in Economics: The Problem of Choice", tag: "eco", tagLabel: "💰 Economics" },
+    { num: 9, name: "The Price Puzzle: What Drives the Market", tag: "eco", tagLabel: "💰 Economics" }
+  ],
+  part2: [
+    { num: 1, name: "Oceans and Life", tag: "geo", tagLabel: "🌍 Geography" },
+    { num: 2, name: "Life on Earth", tag: "geo", tagLabel: "🌍 Geography" },
+    { num: 3, name: "Resistance and Resilience (1000–1700 CE)", tag: "his", tagLabel: "🏛️ History" },
+    { num: 4, name: "Governance and Public Policy", tag: "pol", tagLabel: "⚖️ Political Science" },
+    { num: 5, name: "Managing Your Personal Finances", tag: "eco", tagLabel: "💰 Economics" },
+    { num: 6, name: "From Ideas to Startups", tag: "eco", tagLabel: "💰 Economics" }
+  ]
+};
+
+let audioDone = new Set();
+let fcState = {};
+try {
+  const a = JSON.parse(localStorage.getItem('gyanu_cbse9_sst_audio_v1') || '[]');
+  if (Array.isArray(a)) audioDone = new Set(a);
+  const f = JSON.parse(localStorage.getItem('gyanu_cbse9_sst_fc_v1') || '{}');
+  if (f && typeof f === 'object') fcState = f;
+} catch (e) {}
+
+let activeBook = 'part1';
+let activeFilter = 'all';
+
+function switchBook(b) {
+  activeBook = b;
+  activeFilter = 'all';
+  document.getElementById('btnPart1').classList.toggle('active', b === 'part1');
+  document.getElementById('btnPart2').classList.toggle('active', b === 'part2');
+  updateFilterPills();
+  renderChapters();
+}
+
+function setFilter(f) {
+  activeFilter = f;
+  updateFilterPills();
+  renderChapters();
+}
+
+function updateFilterPills() {
+  ['all', 'geo', 'his', 'pol', 'eco'].forEach(k => {
+    document.getElementById('f_' + k).classList.toggle('active', k === activeFilter);
+  });
+}
+
+function renderChapters() {
+  let list = BOOKS[activeBook];
+  if (activeFilter !== 'all') list = list.filter(c => c.tag === activeFilter);
+
+  document.getElementById('chapterGrid').innerHTML = list.map(ch => {
+    const aDone = audioDone.has(`${activeBook}_${ch.num}`);
+    let fcDoneCnt = 0;
+    for (let i = 0; i < 50; i++) {
+      if (fcState[`${activeBook}_${ch.num}_${i}`] === 'done') fcDoneCnt++;
+    }
+    const fDone = fcDoneCnt >= 50;
+
+    return `
+      <article class="ch-card">
+        <div class="ch-top">
+          <span class="ch-num">Ch. ${ch.num}</span>
+          <span class="sub-tag">${ch.tagLabel}</span>
+        </div>
+        <h4>${ch.name}</h4>
+        <div class="ch-actions">
+          <a href="audio.html" class="mini-act ${aDone ? 'done' : ''}">🎧 ${aDone ? '✓ Done' : 'Audio'}</a>
+          <a href="fcards.html" class="mini-act ${fDone ? 'done' : ''}">🃏 ${fcDoneCnt > 0 ? fcDoneCnt + '/50' : 'Cards'}</a>
+          <a href="quiz.html" class="mini-act">🎯 Quiz</a>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+renderChapters();
+</script>
+</body>
+</html>

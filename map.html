@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>CBSE Interactive Map Work Lab (Real Atlas) — Class 9 Social Science | Gyanu AI By Rishi Sir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;600;700;800;900&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #14050c;
+    --bg-maroon: #2a0a18;
+    --card-bg: rgba(48, 12, 28, 0.94);
+    --card-border: rgba(251, 191, 36, 0.42);
+    --gold: #fbbf24;
+    --gold-light: #fef08a;
+    --amber: #f59e0b;
+    --green: #22c55e;
+    --red: #ef4444;
+    --orange: #f97316;
+    --text-main: #fffbeb;
+    --text-muted: #e5c6cf;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+  }
+
+  @media print {
+    body { display: none !important; }
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100%;
+    font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+    background: radial-gradient(circle at 50% 14%, #4a122a 0%, #240814 55%, #12040a 100%);
+    color: var(--text-main);
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar { height: 6px; width: 6px; }
+  ::-webkit-scrollbar-track { background: rgba(20, 5, 12, 0.7); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #d97706, #fbbf24); border-radius: 999px; }
+
+  body.focus-mode .focus-hide { display: none !important; }
+
+  /* Sticky Navbar */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: linear-gradient(135deg, rgba(28, 6, 16, 0.96), rgba(66, 15, 37, 0.94));
+    backdrop-filter: blur(14px);
+    border-bottom: 1.5px solid rgba(251, 191, 36, 0.45);
+    padding: 9px 16px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.48);
+  }
+  .nav-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-ico {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: rgba(251, 191, 36, 0.16);
+    border: 1.5px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.35rem;
+  }
+  .brand-titles h1 { font-size: 0.98rem; font-weight: 800; color: var(--gold-light); line-height: 1.2; }
+  .brand-titles p { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; }
+
+  .nav-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .nav-pill {
+    background: rgba(251, 191, 36, 0.14);
+    border: 1.2px solid rgba(251, 191, 36, 0.48);
+    color: var(--gold-light);
+    padding: 5px 11px; border-radius: 999px;
+    font-size: 0.74rem; font-weight: 700;
+    cursor: pointer; font-family: inherit; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 5px;
+    transition: all 0.16s;
+  }
+  .nav-pill:hover { background: rgba(251, 191, 36, 0.26); }
+  .nav-pill.focus-active { background: #ec4899; color: #fff; border-color: #fbcfe8; }
+  .nav-pill.home-pill { background: linear-gradient(135deg, #d97706, #f59e0b); color: #1c0711; border-color: #fef08a; font-weight: 800; }
+  .nav-pill.wa-pill { background: linear-gradient(135deg, #16a34a, #22c55e); color: #ffffff; border-color: #86efac; }
+
+  .studio-main {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 14px 16px 40px;
+  }
+
+  /* Mode Switcher & Filters */
+  .top-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .mode-switch {
+    display: inline-flex;
+    background: rgba(24, 6, 14, 0.9);
+    border: 1.5px solid rgba(251, 191, 36, 0.42);
+    border-radius: 999px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .m-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 7px 15px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .m-btn.active {
+    background: linear-gradient(135deg, #d97706, #fbbf24);
+    color: #1c0711;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
+  }
+
+  .filter-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .f-btn {
+    background: rgba(34, 8, 20, 0.9);
+    border: 1.2px solid rgba(251, 191, 36, 0.32);
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.73rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .f-btn.active {
+    background: linear-gradient(135deg, #9d174d, #e11d48);
+    color: #ffffff;
+    border-color: #fef08a;
+  }
+
+  /* Main 2-Column Lab Layout */
+  .lab-grid {
+    display: grid;
+    grid-template-columns: 1.18fr 0.82fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  /* Map Canvas Card */
+  .map-card {
+    background: linear-gradient(160deg, rgba(64, 15, 36, 0.95), rgba(20, 5, 12, 0.98));
+    border: 2px solid rgba(251, 191, 36, 0.5);
+    border-radius: 24px;
+    padding: 15px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    position: relative;
+  }
+  .map-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .map-header span {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--gold-light);
+    background: rgba(251, 191, 36, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    padding: 3px 11px;
+    border-radius: 999px;
+  }
+
+  .svg-wrap {
+    width: 100%;
+    height: 540px;
+    background: radial-gradient(circle at 50% 45%, #162442 0%, #090e1c 100%);
+    border: 1.4px solid rgba(251, 191, 36, 0.35);
+    border-radius: 18px;
+    position: relative;
+    overflow: hidden;
+    touch-action: none;
+    cursor: grab;
+  }
+  .svg-wrap.panning { cursor: grabbing; }
+
+  svg#indiaMap {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Floating Zoom Controls */
+  .zoom-controls {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 15;
+    background: rgba(24, 6, 14, 0.88);
+    border: 1.4px solid rgba(251, 191, 36, 0.5);
+    border-radius: 13px;
+    padding: 5px;
+  }
+  .z-btn {
+    width: 32px; height: 32px; border-radius: 9px;
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    background: rgba(74, 18, 42, 0.85);
+    color: var(--gold-light);
+    font-size: 0.9rem; font-weight: 800;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .z-btn:hover { background: var(--gold); color: #1c0711; }
+  .z-lvl { font-size: 0.62rem; font-weight: 800; color: var(--gold-light); text-align: center; }
+
+  .geo-badge {
+    position: absolute;
+    bottom: 8px;
+    right: 10px;
+    background: rgba(20, 5, 12, 0.85);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    color: var(--text-muted);
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    pointer-events: none;
+  }
+
+  .state-poly {
+    fill: #3d1125;
+    stroke: rgba(251, 191, 36, 0.62);
+    stroke-width: 0.9;
+    stroke-linejoin: round;
+    transition: fill 0.2s;
+  }
+  .state-poly:hover { fill: #541733; }
+
+  .map-pin { cursor: pointer; }
+  .pin-ring { fill: rgba(251, 191, 36, 0.24); }
+  .pin-dot { fill: #fbbf24; stroke: #14050c; stroke-width: 1.6; transition: all 0.2s; }
+  .map-pin.his .pin-dot { fill: #f97316; }
+  .map-pin.geo .pin-dot { fill: #38bdf8; }
+  .map-pin.active .pin-dot { fill: #fef08a; stroke: #e11d48; stroke-width: 2.6; }
+  .map-pin.correct .pin-dot { fill: #22c55e; stroke: #ffffff; stroke-width: 2.2; }
+  .map-pin.wrong .pin-dot { fill: #ef4444; stroke: #ffffff; stroke-width: 2.2; }
+
+  .pin-label {
+    fill: #fffbeb;
+    font-weight: 800;
+    paint-order: stroke;
+    stroke: #14050c;
+    stroke-width: 2.6px;
+    pointer-events: none;
+  }
+
+  .legend-row {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 10px;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+  .leg-dot {
+    display: inline-block;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+
+  /* Right Panel */
+  .side-panel { display: flex; flex-direction: column; gap: 14px; }
+
+  .info-card {
+    background: linear-gradient(155deg, rgba(72, 16, 40, 0.96), rgba(22, 5, 13, 0.98));
+    border: 2px solid rgba(251, 191, 36, 0.52);
+    border-radius: 22px;
+    padding: 18px 20px;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+  }
+  .ic-badge {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 900;
+    padding: 3px 11px; border-radius: 999px;
+    background: rgba(251, 191, 36, 0.18);
+    color: var(--gold-light);
+    border: 1px solid rgba(251, 191, 36, 0.5);
+    margin-bottom: 8px;
+  }
+  .info-card h2 { font-size: 1.18rem; font-weight: 800; color: #fffbeb; margin-bottom: 4px; }
+  .ic-meta { font-size: 0.78rem; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
+  .ic-desc { font-size: 0.85rem; color: #fef3c7; line-height: 1.55; margin-bottom: 12px; }
+
+  .test-score-bar {
+    display: flex; justify-content: space-between;
+    font-size: 0.78rem; font-weight: 800; color: var(--gold-light);
+    margin-bottom: 10px; padding-bottom: 8px;
+    border-bottom: 1px solid rgba(251, 191, 36, 0.24);
+  }
+  .test-prompt { font-size: 0.96rem; font-weight: 700; color: #fffbeb; line-height: 1.5; margin-bottom: 12px; }
+  .test-feedback {
+    padding: 10px 12px; border-radius: 12px; font-size: 0.8rem; font-weight: 700;
+    margin-bottom: 12px; display: none;
+  }
+  .test-feedback.ok { display: block; background: rgba(21, 128, 61, 0.35); border: 1px solid #4ade80; color: #bbf7d0; }
+  .test-feedback.no { display: block; background: rgba(185, 28, 28, 0.35); border: 1px solid #f87171; color: #fecaca; }
+  .test-feedback.hint { display: block; background: rgba(217, 119, 6, 0.25); border: 1px solid #fbbf24; color: #fef08a; }
+
+  .test-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .t-btn {
+    flex: 1; padding: 9px 12px; border-radius: 12px;
+    border: 1.3px solid rgba(251, 191, 36, 0.45);
+    background: rgba(251, 191, 36, 0.14);
+    color: var(--gold-light);
+    font-family: inherit; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+  }
+  .t-btn.primary { background: linear-gradient(135deg, #d97706, #fbbf24); color: #1c0711; border-color: #fef08a; }
+
+  .loc-list-card {
+    background: rgba(34, 8, 20, 0.9);
+    border: 1.4px solid var(--card-border);
+    border-radius: 20px;
+    padding: 14px;
+    max-height: 320px;
+    overflow-y: auto;
+  }
+  .loc-list-title { font-size: 0.84rem; font-weight: 800; color: var(--gold-light); margin-bottom: 8px; }
+  .loc-item {
+    padding: 8px 11px; border-radius: 11px;
+    border: 1px solid rgba(251, 191, 36, 0.2);
+    background: rgba(20, 5, 12, 0.65);
+    margin-bottom: 6px; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    transition: all 0.15s;
+  }
+  .loc-item:hover { border-color: var(--gold); }
+  .loc-item.active { background: rgba(157, 23, 77, 0.72); border-color: var(--gold-light); }
+  .loc-item strong { display: block; font-size: 0.8rem; color: #fffbeb; }
+  .loc-item small { font-size: 0.68rem; color: var(--text-muted); }
+
+  .portal-footer {
+    text-align: center; padding: 16px 14px; margin-top: 26px;
+    background: rgba(16, 4, 10, 0.9);
+    border-top: 1px solid rgba(251, 191, 36, 0.25);
+    font-size: 0.76rem; color: var(--text-muted);
+  }
+  .portal-footer strong { color: var(--gold-light); }
+
+  @media (max-width: 900px) {
+    .lab-grid { grid-template-columns: 1fr; }
+    .svg-wrap { height: 440px; }
+  }
+
+  /* Domain Lock Screen */
+  .lock-screen {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #12040a;
+    color: #fffbeb;
+    padding: 24px;
+    text-align: center;
+  }
+  .lock-card {
+    background: #2a0a18;
+    border: 2px solid #ef4444;
+    border-radius: 22px;
+    padding: 32px 24px;
+    max-width: 480px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  }
+  .lock-card h1 { color: #f87171; font-size: 1.4rem; margin-bottom: 10px; }
+  .lock-card p { color: #e5c6cf; font-size: 0.92rem; margin-bottom: 12px; line-height: 1.5; }
+
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-ico">🗺️</div>
+      <div class="brand-titles">
+        <h1>CBSE Map Work Lab (Real Atlas) — Class 9 SST</h1>
+        <p>New Syllabus 2026–27 • Real GeoJSON Boundaries • 20 Key Syllabus Sites</p>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-pill" id="voiceBtn" onclick="toggleVoice()" style="background:rgba(34,197,94,0.22);border-color:#86efac;color:#bbf7d0;">🔊 Voice: ON</button>
+      <button class="nav-pill" id="focusBtn" onclick="toggleFocusMode()">⛶ फोकस मोड</button>
+      <a href="index.html" class="nav-pill home-pill">🏠 Home</a>
+      <a href="https://wa.me/919251477188?text=Hello%20Rishi%20Sir!%20I%20am%20practicing%20Class%209%20CBSE%20SST%20Map%20Work." target="_blank" rel="noopener noreferrer" class="nav-pill wa-pill">💬 WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<main class="studio-main">
+  <section class="top-controls focus-hide">
+    <div class="mode-switch">
+      <button class="m-btn active" id="modeStudy" onclick="setMode('study')">🔍 Study &amp; Explore</button>
+      <button class="m-btn" id="modeTest" onclick="setMode('test')">🎯 CBSE Locate &amp; Label Test</button>
+    </div>
+
+    <div class="filter-row">
+      <button class="f-btn active" id="flt_all" onclick="setFilter('all')">📚 All (20)</button>
+      <button class="f-btn" id="flt_part1" onclick="setFilter('part1')">📘 Book-1 (10)</button>
+      <button class="f-btn" id="flt_part2" onclick="setFilter('part2')">📗 Book-2 (10)</button>
+      <button class="f-btn" id="flt_geo" onclick="setFilter('geo')">🌍 Geography</button>
+      <button class="f-btn" id="flt_his" onclick="setFilter('his')">🏛️ History</button>
+    </div>
+  </section>
+
+  <section class="lab-grid">
+    <!-- Left: Real GeoJSON India Map -->
+    <div class="map-card">
+      <div class="map-header">
+        <span id="mapModeTag">🔍 Study Mode — Click any pin on the real India map</span>
+        <span id="pinCountTag">20 Locations</span>
+      </div>
+
+      <div class="svg-wrap" id="mapWrap">
+        <svg id="indiaMap" viewBox="0 0 600 660" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+          <g id="statesLayer"></g>
+          <g id="pinsLayer"></g>
+        </svg>
+
+        <div class="zoom-controls">
+          <button class="z-btn" onclick="zoomIn()" title="Zoom In">➕</button>
+          <div class="z-lvl" id="zoomTxt">1.0x</div>
+          <button class="z-btn" onclick="zoomOut()" title="Zoom Out">➖</button>
+          <button class="z-btn" onclick="resetZoom()" title="Reset Zoom">🎯</button>
+        </div>
+
+        <div class="geo-badge" id="geoStatus">⏳ Loading Real India GeoJSON...</div>
+      </div>
+
+      <div class="legend-row">
+        <span><i class="leg-dot" style="background:#38bdf8;"></i>Geography Site</span>
+        <span><i class="leg-dot" style="background:#f97316;"></i>History Site</span>
+        <span><i class="leg-dot" style="background:#22c55e;"></i>Correct (Test)</span>
+        <span><i class="leg-dot" style="background:#ef4444;"></i>Wrong (Test)</span>
+      </div>
+    </div>
+
+    <!-- Right: Study Info OR CBSE Test Panel + List -->
+    <div class="side-panel">
+      <article class="info-card" id="studyBox">
+        <span class="ic-badge" id="sBadge">📘 Book-1 • Ch. 4 • History</span>
+        <h2 id="sName">Loading...</h2>
+        <div class="ic-meta" id="sState">📍 State / Region</div>
+        <p class="ic-desc" id="sDesc">Click any pin on the India map or choose from the syllabus list below.</p>
+        <div class="test-btns">
+          <button class="t-btn" id="studyListenBtn" onclick="speakStudyInfo(true)">🔊 Listen Note</button>
+          <button class="t-btn primary" onclick="setMode('test')">🎯 Start CBSE Test</button>
+        </div>
+      </article>
+
+      <article class="info-card" id="testBox" style="display:none;">
+        <div class="test-score-bar">
+          <span id="tProgress">Question 1 / 20</span>
+          <span id="tScore">✅ 0 | ❌ 0</span>
+        </div>
+        <span class="ic-badge" id="tBadge">🎯 LOCATE &amp; LABEL ON MAP</span>
+        <p class="test-prompt" id="tPrompt">Click the correct pin on the India map...</p>
+        <div class="test-feedback" id="tFeedback"></div>
+        <div class="test-btns">
+          <button class="t-btn" id="testListenBtn" onclick="speakCurrentTestQ(true)">🔊 Listen</button>
+          <button class="t-btn" onclick="showTestHint()">💡 Hint</button>
+          <button class="t-btn" onclick="skipTestQ()">⏭️ Skip</button>
+          <button class="t-btn primary" id="tNextBtn" onclick="nextTestQ()">Next ▶</button>
+        </div>
+      </article>
+
+      <section class="loc-list-card focus-hide">
+        <div class="loc-list-title" id="listTitle">📍 CBSE Class 9 Syllabus Map Items</div>
+        <div id="locList"></div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer class="portal-footer focus-hide">
+  © 2026 <strong>Gyanu AI By Rishi Sir</strong> • Class 9 CBSE Social Science (2026–27) • WhatsApp: 9251477188
+</footer>
+
+<script>
+/* ==================== DOMAIN LOCK SECURITY ==================== */
+(function enforceDomainLock() {
+  const allowedDomains = [
+    'cbse9sstbyrishisir.vercel.app',
+    'www.cbse9sstbyrishisir.vercel.app',
+    'localhost',
+    '127.0.0.1'
+  ];
+  const currentHost = window.location.hostname.toLowerCase();
+  if (!allowedDomains.includes(currentHost)) {
+    document.body.innerHTML = `
+      <div class="lock-screen">
+        <div class="lock-card">
+          <h1>🔒 Unauthorized Copy Detected</h1>
+          <p>This educational web application is protected and authorized to run only on the official <strong>GYANU AI by Rishi Sir</strong> portal (<strong>cbse9sstbyrishisir.vercel.app</strong>).</p>
+          <p style="font-size:0.82rem;color:#fbbf24;margin-top:16px;">© 2026 Gyanu AI by Rishi Sir. All Rights Reserved.</p>
+        </div>
+      </div>
+    `;
+    throw new Error('Unauthorized Domain');
+  }
+})();
+
+/* ==================== FULL SOURCE-CODE SAFETY SHIELD ==================== */
+(function(){
+  const block = e => { e.preventDefault(); e.stopPropagation(); return false; };
+  document.addEventListener('contextmenu', block);
+  document.addEventListener('dragstart', block);
+  document.addEventListener('selectstart', block);
+  document.addEventListener('copy', block);
+  document.addEventListener('cut', block);
+  document.addEventListener('keydown', e => {
+    const k = (e.key || '').toLowerCase();
+    if (
+      e.key === 'F12' || e.keyCode === 123 ||
+      ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c', 'k'].includes(k)) ||
+      ((e.ctrlKey || e.metaKey) && ['u', 's', 'p', 'c', 'a', 'x'].includes(k))
+    ) {
+      return block(e);
+    }
+  }, true);
+})();
+
+/* ==================== REAL LAT/LON FOR 20 CBSE CLASS 9 SITES ==================== */
+const MAP_LOCATIONS = [
+  /* BOOK-1 (Part 1) — 10 Key Syllabus Sites */
+  { id: "kalibangan", name: "Kalibangan", state: "Rajasthan", book: "part1", ch: "Book-1 • Ch. 4", type: "his", lat: 29.4744, lon: 74.1303,
+    desc: "Early Harappan site in Rajasthan famous for evidence of a ploughed field with horizontal and vertical furrows (double-crop cultivation).",
+    clue: "Locate the Early Harappan site in Rajasthan famous for its ploughed field showing double-crop cultivation." },
+  { id: "dholavira", name: "Dholavira", state: "Gujarat", book: "part1", ch: "Book-1 • Ch. 4", type: "his", lat: 23.8868, lon: 70.2125,
+    desc: "Major Harappan city in Gujarat renowned for its elaborate water harvesting system and stone-cut reservoirs.",
+    clue: "Locate the Harappan city in Gujarat famous for elaborate water harvesting and stone-cut tanks." },
+  { id: "bhimbetka", name: "Bhimbetka", state: "Madhya Pradesh", book: "part1", ch: "Book-1 • Ch. 4", type: "his", lat: 22.9395, lon: 77.6125,
+    desc: "UNESCO World Heritage Site in Madhya Pradesh famous for hundreds of painted Palaeolithic and Mesolithic rock shelters.",
+    clue: "Locate the World Heritage Site in Madhya Pradesh famous for hundreds of painted rock shelters." },
+  { id: "sanchi", name: "Sanchi", state: "Madhya Pradesh", book: "part1", ch: "Book-1 • Ch. 5", type: "his", lat: 23.4793, lon: 77.7399,
+    desc: "Famous Buddhist monument site where the ivory workers' guild of Vidisha carved stone sculptures of the Great Stupa.",
+    clue: "Locate the Great Stupa site in Madhya Pradesh whose sculptures were carved by the Vidisha ivory workers' guild." },
+  { id: "magadha", name: "Magadha (Pataliputra)", state: "Bihar", book: "part1", ch: "Book-1 • Ch. 5", type: "his", lat: 25.5941, lon: 85.1376,
+    desc: "The most powerful of the sixteen Mahajanapadas (around 600 BCE), located in the fertile Ganga plains of present-day Bihar.",
+    clue: "Locate the most powerful Mahajanapada in present-day Bihar." },
+  { id: "sundarbans", name: "Sundarbans Delta", state: "West Bengal", book: "part1", ch: "Book-1 • Ch. 2", type: "geo", lat: 21.9497, lon: 88.9000,
+    desc: "World-famous river delta formed by sediment deposition at the mouth of the Ganga-Brahmaputra river system.",
+    clue: "Locate the world-famous delta formed by sediment deposition in West Bengal." },
+  { id: "baratang", name: "Baratang Island", state: "Andaman & Nicobar Islands", book: "part1", ch: "Book-1 • Ch. 2", type: "geo", lat: 12.1636, lon: 92.7525,
+    desc: "Location of India's only mud volcano, where mud bubbles out due to underground gases and pressure.",
+    clue: "Locate Baratang Island, the site of India's only mud volcano." },
+  { id: "hampi", name: "Hampi (Vijayanagara)", state: "Karnataka", book: "part1", ch: "Book-1 • Ch. 1 & Book-2 Ch. 3", type: "his", lat: 15.3350, lon: 76.4600,
+    desc: "Capital of the Vijayanagara Empire (founded 1336 CE by Harihara & Bukka) and site of Emperor Krishnadeva Raya's Kannada inscription.",
+    clue: "Locate Hampi in Karnataka, capital of the Vijayanagara Empire and site of Prasanna Virupaksha Temple." },
+  { id: "uttaramerur", name: "Uttaramerur", state: "Tamil Nadu", book: "part1", ch: "Book-1 • Ch. 5", type: "his", lat: 12.6167, lon: 79.7500,
+    desc: "Site of Parantaka I's 10th-century Chola inscription describing the Kudavolai ('ballot pot') village election system.",
+    clue: "Locate Uttaramerur in Tamil Nadu, famous for the Chola Kudavolai ('ballot pot') inscription." },
+  { id: "kallanai", name: "Kallanai (Grand Anicut)", state: "Tamil Nadu", book: "part1", ch: "Book-1 • Ch. 2 & Ch. 5", type: "geo", lat: 10.8315, lon: 78.8185,
+    desc: "Ancient irrigation dam built by Karikala Chola across the Kaveri river, showcasing river harnessing for agriculture.",
+    clue: "Locate the Grand Anicut (Kallanai) in Tamil Nadu built by Karikala Chola for irrigation." },
+
+  /* BOOK-2 (Part 2) — 10 Key Syllabus Sites */
+  { id: "kutch", name: "Rann of Kutch", state: "Gujarat", book: "part2", ch: "Book-2 • Ch. 1 & Ch. 2", type: "geo", lat: 23.7337, lon: 69.8597,
+    desc: "One of the world's largest salt deserts turning into a marshy wetland in monsoon; Gulf of Kutch is also a key tidal energy site.",
+    clue: "Locate the Rann of Kutch in Gujarat, one of the world's largest salt deserts." },
+  { id: "khambhat", name: "Gulf of Khambhat", state: "Gujarat", book: "part2", ch: "Book-2 • Ch. 1", type: "geo", lat: 21.7500, lon: 72.5000,
+    desc: "Indian gulf known for an exceptionally high tidal range of about 12 metres and major potential for tidal energy.",
+    clue: "Locate the Indian gulf in Gujarat that experiences a high tidal range of about 12 metres." },
+  { id: "surat", name: "Surat", state: "Gujarat", book: "part2", ch: "Book-2 • Ch. 3", type: "his", lat: 21.1702, lon: 72.8311,
+    desc: "Major western Indian port city connected to inland trade routes passing through Mewar during 1000–1700 CE.",
+    clue: "Locate Surat, the major western Indian port city connected to Mewar's trade routes." },
+  { id: "chittor", name: "Chittorgarh / Haldighati", state: "Rajasthan", book: "part2", ch: "Book-2 • Ch. 3", type: "his", lat: 24.8887, lon: 74.6269,
+    desc: "Heart of Mewar's historic resistance led by Maharana Pratap and the Bhil community (Battle of Haldighati 1576 & Dewair 1582).",
+    clue: "Locate the Mewar region (Chittorgarh/Haldighati) in Rajasthan, centre of Maharana Pratap's resistance." },
+  { id: "saraighat", name: "Saraighat (Guwahati)", state: "Assam", book: "part2", ch: "Book-2 • Ch. 3", type: "his", lat: 26.1833, lon: 91.6667,
+    desc: "Site of the decisive 1671 CE Battle of Saraighat where Ahom commander Lachit Borphukan defeated the Mughal fleet.",
+    clue: "Locate Saraighat in Assam, where Ahom commander Lachit Borphukan defeated the Mughal navy in 1671 CE." },
+  { id: "mendha", name: "Mendha Lekha", state: "Maharashtra", book: "part2", ch: "Book-2 • Ch. 2", type: "geo", lat: 20.1947, lon: 80.2891,
+    desc: "Tribal village in Gadchiroli district, first in India to gain community forest rights under FRA 2006 ('Mawa Nate Mawa Raj').",
+    clue: "Locate Mendha Lekha in Gadchiroli, Maharashtra—famous for community forest governance under FRA 2006." },
+  { id: "raigad", name: "Raigad Fort", state: "Maharashtra", book: "part2", ch: "Book-2 • Ch. 3", type: "his", lat: 18.2347, lon: 73.4464,
+    desc: "Strategic Maratha hill fort where Chhatrapati Shivaji was coronated as sovereign ruler in 1674 CE.",
+    clue: "Locate Raigad Fort in Maharashtra, where Chhatrapati Shivaji was coronated in 1674 CE." },
+  { id: "wghats", name: "Western Ghats", state: "Maharashtra / Karnataka / Kerala", book: "part2", ch: "Book-2 • Ch. 2", type: "geo", lat: 14.0000, lon: 74.8000,
+    desc: "One of India's four major biodiversity hotspots, rich in endemic flora, fauna, and sacred groves.",
+    clue: "Locate the Western Ghats, one of India's major biodiversity hotspots along the west coast." },
+  { id: "gingee", name: "Gingee (Senji) Fort", state: "Tamil Nadu", book: "part2", ch: "Book-2 • Ch. 3", type: "his", lat: 12.2500, lon: 79.4167,
+    desc: "Historic hill fort in Tamil Nadu declared a UNESCO World Heritage Site in 2025.",
+    clue: "Locate Gingee (Senji) Fort in Tamil Nadu, declared a UNESCO World Heritage Site in 2025." },
+  { id: "thenmala", name: "Thenmala", state: "Kerala (Kollam)", book: "part2", ch: "Book-2 • Ch. 2", type: "geo", lat: 8.9632, lon: 77.0651,
+    desc: "India's first planned ecotourism destination located in Kollam district of Keralam ('Thenmala' means Honey Hill).",
+    clue: "Locate Thenmala ('Honey Hill') in Kerala, India's first planned ecotourism destination." }
+];
+
+const svgEl = document.getElementById('indiaMap');
+const mapWrap = document.getElementById('mapWrap');
+let baseVB = { x: 0, y: 0, w: 600, h: 660 };
+let zoomLevel = 1.0;
+let panOffset = { dx: 0, dy: 0 };
+let panState = null;
+
+
+/* ==================== SOFT FEMALE VOICE & MUTE/STOP ENGINE ==================== */
+let voiceEnabled = true;
+let isSpeakingNow = false;
+let preferredFemaleVoice = null;
+let audioCtx = null;
+
+function pickBestFemaleVoice() {
+  if (!('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices() || [];
+  if (!voices.length) return null;
+
+  // Priority list of soft female voices across Windows, Android, iOS, Chrome, Edge
+  const femaleHints = [
+    'neerja', 'heera', 'veena', 'kavya', 'priya', 'ananya',
+    'google uk english female', 'microsoft zira', 'microsoft aria',
+    'microsoft jenny', 'samantha', 'karen', 'moira', 'tessa', 'fiona',
+    'google us english', 'female', 'woman'
+  ];
+  const maleExclude = ['david', 'mark', 'ravi', 'prabhat', 'george', 'daniel', 'male', 'hemant', 'madhur', 'guy'];
+
+  const enVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+
+  // 1. Indian English female voice first
+  for (const hint of ['neerja', 'heera', 'veena', 'kavya', 'priya', 'female']) {
+    const v = enVoices.find(vo => vo.lang.toLowerCase().includes('in') && vo.name.toLowerCase().includes(hint));
+    if (v) return v;
+  }
+  // 2. Any English known female voice
+  for (const hint of femaleHints) {
+    const v = enVoices.find(vo => vo.name.toLowerCase().includes(hint));
+    if (v) return v;
+  }
+  // 3. Fallback: Any English voice that is NOT a known male voice
+  const nonMale = enVoices.find(vo => !maleExclude.some(m => vo.name.toLowerCase().includes(m)));
+  return nonMale || enVoices[0] || voices[0];
+}
+
+if ('speechSynthesis' in window) {
+  preferredFemaleVoice = pickBestFemaleVoice();
+  window.speechSynthesis.onvoiceschanged = () => {
+    preferredFemaleVoice = pickBestFemaleVoice();
+  };
+}
+
+function initAudio() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  } catch (e) {}
+}
+
+function playTone(type) {
+  if (!voiceEnabled) return;
+  initAudio();
+  if (!audioCtx) return;
+  try {
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.connect(g); g.connect(audioCtx.destination);
+    if (type === 'ok') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523, now);
+      osc.frequency.setValueAtTime(659, now + 0.08);
+      osc.frequency.setValueAtTime(784, now + 0.16);
+      g.gain.setValueAtTime(0.2, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.32);
+      osc.start(now); osc.stop(now + 0.32);
+    } else if (type === 'no') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(210, now);
+      osc.frequency.linearRampToValueAtTime(140, now + 0.18);
+      g.gain.setValueAtTime(0.15, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.18);
+      osc.start(now); osc.stop(now + 0.18);
+    } else {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(480, now);
+      osc.frequency.exponentialRampToValueAtTime(700, now + 0.07);
+      g.gain.setValueAtTime(0.12, now);
+      g.gain.linearRampToValueAtTime(0.01, now + 0.07);
+      osc.start(now); osc.stop(now + 0.07);
+    }
+  } catch (e) {}
+}
+
+function updateListenBtns() {
+  const sBtn = document.getElementById('studyListenBtn');
+  const tBtn = document.getElementById('testListenBtn');
+  if (sBtn) sBtn.textContent = isSpeakingNow ? '⏹ Stop Voice' : '🔊 Listen Note';
+  if (tBtn) tBtn.textContent = isSpeakingNow ? '⏹ Stop' : '🔊 Listen';
+}
+
+function stopVoice() {
+  isSpeakingNow = false;
+  if ('speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+    } catch (e) {}
+  }
+  updateListenBtns();
+}
+
+function speakText(txt) {
+  stopVoice();
+  if (!voiceEnabled || !('speechSynthesis' in window) || !txt) return;
+  try {
+    if (!preferredFemaleVoice) preferredFemaleVoice = pickBestFemaleVoice();
+    const u = new SpeechSynthesisUtterance(txt);
+    if (preferredFemaleVoice) {
+      u.voice = preferredFemaleVoice;
+      u.lang = preferredFemaleVoice.lang || 'en-IN';
+    } else {
+      u.lang = 'en-IN';
+    }
+    u.rate = 0.93;
+    u.pitch = 1.12; // Softer, clearer female tone
+    u.onstart = () => { isSpeakingNow = true; updateListenBtns(); };
+    u.onend = () => { isSpeakingNow = false; updateListenBtns(); };
+    u.onerror = () => { isSpeakingNow = false; updateListenBtns(); };
+    window.speechSynthesis.speak(u);
+  } catch (e) {
+    isSpeakingNow = false;
+    updateListenBtns();
+  }
+}
+
+function toggleVoice() {
+  voiceEnabled = !voiceEnabled;
+  if (!voiceEnabled) {
+    stopVoice();
+  }
+  const btn = document.getElementById('voiceBtn');
+  btn.textContent = voiceEnabled ? '🔊 Voice: ON' : '🔇 Muted';
+  btn.style.background = voiceEnabled ? 'rgba(34,197,94,0.22)' : 'rgba(239,68,68,0.3)';
+  btn.style.borderColor = voiceEnabled ? '#86efac' : '#fca5a5';
+  btn.style.color = voiceEnabled ? '#bbf7d0' : '#fecaca';
+}
+
+function speakStudyInfo(toggleIfSpeaking = false) {
+  if (toggleIfSpeaking && isSpeakingNow) {
+    stopVoice();
+    return;
+  }
+  const loc = visibleLocs.find(x => x.id === selectedId) || visibleLocs[0];
+  if (!loc) return;
+  speakText(`${loc.name}, located in ${loc.state}. ${loc.desc}`);
+}
+
+function speakCurrentTestQ(toggleIfSpeaking = false) {
+  if (toggleIfSpeaking && isSpeakingNow) {
+    stopVoice();
+    return;
+  }
+  if (testIdx >= testQueue.length) return;
+  speakText(testQueue[testIdx].clue);
+}
+
+let mode = 'study';
+let activeFilter = 'all';
+let visibleLocs = [...MAP_LOCATIONS];
+let selectedId = MAP_LOCATIONS[0].id;
+let focusMode = false;
+
+let testQueue = [];
+let testIdx = 0;
+let tOk = 0, tNo = 0;
+let testAnswered = false;
+let pinStatuses = {};
+
+function applyCamera() {
+  const w = baseVB.w / zoomLevel;
+  const h = baseVB.h / zoomLevel;
+  const maxDx = (baseVB.w - w) / 2 + 30;
+  const maxDy = (baseVB.h - h) / 2 + 30;
+  panOffset.dx = Math.max(-maxDx, Math.min(maxDx, panOffset.dx));
+  panOffset.dy = Math.max(-maxDy, Math.min(maxDy, panOffset.dy));
+  const x = baseVB.x + (baseVB.w - w) / 2 + panOffset.dx;
+  const y = baseVB.y + (baseVB.h - h) / 2 + panOffset.dy;
+  svgEl.setAttribute('viewBox', `${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
+  document.getElementById('zoomTxt').textContent = `${zoomLevel.toFixed(1)}x`;
+}
+function zoomIn() { zoomLevel = Math.min(4.0, +(zoomLevel + 0.5).toFixed(2)); applyCamera(); }
+function zoomOut() {
+  zoomLevel = Math.max(1.0, +(zoomLevel - 0.5).toFixed(2));
+  if (zoomLevel <= 1.02) { zoomLevel = 1.0; panOffset = { dx: 0, dy: 0 }; }
+  applyCamera();
+}
+function resetZoom() { zoomLevel = 1.0; panOffset = { dx: 0, dy: 0 }; applyCamera(); }
+function focusOn(x, y, z = 2.4) {
+  zoomLevel = Math.max(zoomLevel, z);
+  panOffset.dx = x - (baseVB.x + baseVB.w / 2);
+  panOffset.dy = y - (baseVB.y + baseVB.h / 2);
+  applyCamera();
+}
+
+/* Pan Support */
+mapWrap.addEventListener('mousedown', e => {
+  if (e.target.closest('.zoom-controls') || e.target.closest('.map-pin')) return;
+  panState = { sx: e.clientX, sy: e.clientY, odx: panOffset.dx, ody: panOffset.dy };
+  mapWrap.classList.add('panning');
+});
+window.addEventListener('mousemove', e => {
+  if (!panState || zoomLevel <= 1.02) return;
+  const ctm = svgEl.getScreenCTM();
+  const sc = ctm ? ctm.a : 1;
+  panOffset.dx = panState.odx - (e.clientX - panState.sx) / sc;
+  panOffset.dy = panState.ody - (e.clientY - panState.sy) / sc;
+  applyCamera();
+});
+window.addEventListener('mouseup', () => { panState = null; mapWrap.classList.remove('panning'); });
+
+/* ==================== LOAD REAL INDIA GEOJSON ==================== */
+async function loadRealIndiaMap() {
+  const statusEl = document.getElementById('geoStatus');
+  const urls = [];
+  if (location.protocol.startsWith('http')) urls.push({ url: './india.geojson', label: '✅ Official Local GeoJSON' });
+  urls.push(
+    { url: 'https://cdn.jsdelivr.net/gh/udit-001/india-maps-data@main/geojson/india.geojson', label: '✅ Real India Atlas GeoJSON' },
+    { url: 'https://cdn.jsdelivr.net/gh/datameet/maps@master/States/Admin2.geojson', label: '✅ Real India Atlas GeoJSON' },
+    { url: 'https://cdn.jsdelivr.net/gh/geohacker/india@master/state/india_telengana.geojson', label: '✅ Real India Atlas GeoJSON' }
+  );
+
+  for (const src of urls) {
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 7500);
+      const res = await fetch(src.url, { signal: ctrl.signal });
+      clearTimeout(t);
+      if (!res.ok) continue;
+      const geojson = await res.json();
+      if (renderGeoJSON(geojson)) {
+        statusEl.textContent = src.label;
+        statusEl.style.color = '#86efac';
+        renderAll();
+        return;
+      }
+    } catch (e) {}
+  }
+  statusEl.textContent = '⚠️ Offline — Connect internet to load Real India GeoJSON';
+  statusEl.style.color = '#fca5a5';
+}
+
+function renderGeoJSON(geojson) {
+  const features = geojson.features || [];
+  let minLon = Infinity, maxLon = -Infinity, minLat = Infinity, maxLat = -Infinity;
+  const scan = ring => {
+    for (let i = 0; i < ring.length; i++) {
+      const [lon, lat] = ring[i];
+      if (lon >= 67 && lon <= 98 && lat >= 6 && lat <= 38) {
+        if (lon < minLon) minLon = lon;
+        if (lon > maxLon) maxLon = lon;
+        if (lat < minLat) minLat = lat;
+        if (lat > maxLat) maxLat = lat;
+      }
+    }
+  };
+  features.forEach(f => {
+    if (!f.geometry) return;
+    if (f.geometry.type === 'Polygon') f.geometry.coordinates.forEach(scan);
+    else if (f.geometry.type === 'MultiPolygon') f.geometry.coordinates.forEach(p => p.forEach(scan));
+  });
+  if (!isFinite(minLon)) return false;
+
+  const cosLat = Math.cos(((minLat + maxLat) / 2) * Math.PI / 180);
+  const geoW = (maxLon - minLon) * cosLat;
+  const geoH = (maxLat - minLat);
+  const scale = Math.min(556 / geoW, 616 / geoH);
+  const offX = (600 - geoW * scale) / 2;
+  const offY = (660 - geoH * scale) / 2;
+  const project = (lon, lat) => [offX + (lon - minLon) * cosLat * scale, offY + (maxLat - lat) * scale];
+
+  const statesLayer = document.getElementById('statesLayer');
+  statesLayer.innerHTML = '';
+
+  features.forEach(f => {
+    if (!f.geometry) return;
+    const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+    const dParts = [];
+    polys.forEach(poly => {
+      poly.forEach(ring => {
+        if (ring.length < 3) return;
+        let seg = '', lx = -999, ly = -999;
+        for (let i = 0; i < ring.length; i++) {
+          const [px, py] = project(ring[i][0], ring[i][1]);
+          if (i === 0 || i === ring.length - 1 || Math.hypot(px - lx, py - ly) >= 0.5) {
+            seg += (seg ? 'L' : 'M') + px.toFixed(1) + ',' + py.toFixed(1);
+            lx = px; ly = py;
+          }
+        }
+        if (seg) dParts.push(seg + 'Z');
+      });
+    });
+    if (dParts.length) {
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', dParts.join(' '));
+      p.setAttribute('class', 'state-poly');
+      statesLayer.appendChild(p);
+    }
+  });
+
+  // Project all 20 CBSE Locations using real lat/lon!
+  MAP_LOCATIONS.forEach(loc => {
+    const [px, py] = project(loc.lon, loc.lat);
+    loc.x = px;
+    loc.y = py;
+  });
+
+  return true;
+}
+
+/* ==================== UI & INTERACTIONS ==================== */
+function toggleFocusMode() {
+  focusMode = !focusMode;
+  document.body.classList.toggle('focus-mode', focusMode);
+  const btn = document.getElementById('focusBtn');
+  btn.classList.toggle('focus-active', focusMode);
+  btn.textContent = focusMode ? '✕ सामान्य व्यू' : '⛶ फोकस मोड';
+}
+
+function setMode(m) {
+  stopVoice();
+  mode = m;
+  document.getElementById('modeStudy').classList.toggle('active', m === 'study');
+  document.getElementById('modeTest').classList.toggle('active', m === 'test');
+  document.getElementById('studyBox').style.display = m === 'study' ? 'block' : 'none';
+  document.getElementById('testBox').style.display = m === 'test' ? 'block' : 'none';
+
+  if (m === 'test') {
+    document.getElementById('mapModeTag').textContent = '🎯 CBSE Test Mode — Click the matching pin!';
+    startTest();
+  } else {
+    document.getElementById('mapModeTag').textContent = '🔍 Study Mode — Click any pin on the real India map';
+    pinStatuses = {};
+    resetZoom();
+    renderAll();
+  }
+}
+
+function setFilter(f) {
+  stopVoice();
+  activeFilter = f;
+  ['all', 'part1', 'part2', 'geo', 'his'].forEach(k => {
+    document.getElementById('flt_' + k).classList.toggle('active', k === f);
+  });
+  if (f === 'all') visibleLocs = [...MAP_LOCATIONS];
+  else if (f === 'part1' || f === 'part2') visibleLocs = MAP_LOCATIONS.filter(x => x.book === f);
+  else visibleLocs = MAP_LOCATIONS.filter(x => x.type === f);
+
+  if (visibleLocs.length) selectedId = visibleLocs[0].id;
+  if (mode === 'test') startTest();
+  else renderAll();
+}
+
+function renderMapPins() {
+  const layer = document.getElementById('pinsLayer');
+  document.getElementById('pinCountTag').textContent = `${visibleLocs.length} Locations`;
+
+  layer.innerHTML = visibleLocs.filter(l => typeof l.x === 'number').map(loc => {
+    let cls = `map-pin ${loc.type}`;
+    if (mode === 'study' && loc.id === selectedId) cls += ' active';
+    if (mode === 'test' && pinStatuses[loc.id]) cls += ' ' + pinStatuses[loc.id];
+    const showLabel = (mode === 'study') || (mode === 'test' && pinStatuses[loc.id] === 'correct');
+    return `
+      <g class="${cls}" onclick="handlePinClick('${loc.id}')">
+        <circle class="pin-ring" cx="${loc.x.toFixed(1)}" cy="${loc.y.toFixed(1)}" r="${mode === 'study' && loc.id === selectedId ? 11 : 7.5}"></circle>
+        <circle class="pin-dot" cx="${loc.x.toFixed(1)}" cy="${loc.y.toFixed(1)}" r="${mode === 'study' && loc.id === selectedId ? 5.8 : 4.6}"></circle>
+        ${showLabel ? `<text class="pin-label" x="${(loc.x + 7).toFixed(1)}" y="${(loc.y + 3).toFixed(1)}" font-size="9.5">${loc.name}</text>` : ''}
+      </g>
+    `;
+  }).join('');
+}
+
+function renderList() {
+  const listEl = document.getElementById('locList');
+  if (mode === 'test') {
+    document.getElementById('listTitle').textContent = '🔒 Test Mode Active — Names hidden on map!';
+    listEl.innerHTML = `<p style="font-size:0.78rem;color:var(--text-muted);padding:6px;">Click the glowing pins directly on the real India map to answer each CBSE Locate &amp; Label question.</p>`;
+    return;
+  }
+  document.getElementById('listTitle').textContent = `📍 Syllabus Map Items (${visibleLocs.length})`;
+  listEl.innerHTML = visibleLocs.map(loc => `
+    <div class="loc-item ${loc.id === selectedId ? 'active' : ''}" onclick="handlePinClick('${loc.id}')">
+      <div>
+        <strong>${loc.type === 'geo' ? '🌍' : '🏛️'} ${loc.name}</strong>
+        <small>${loc.state} • ${loc.ch}</small>
+      </div>
+      <span style="font-size:0.75rem;color:var(--gold-light);">➔</span>
+    </div>
+  `).join('');
+}
+
+function renderStudyInfo() {
+  const loc = visibleLocs.find(x => x.id === selectedId) || visibleLocs[0];
+  if (!loc) return;
+  document.getElementById('sBadge').textContent = `${loc.book === 'part1' ? '📘' : '📗'} ${loc.ch} • ${loc.type === 'geo' ? 'Geography' : 'History'}`;
+  document.getElementById('sName').textContent = loc.name;
+  document.getElementById('sState').textContent = `📍 ${loc.state}`;
+  document.getElementById('sDesc').textContent = loc.desc;
+}
+
+function handlePinClick(id) {
+  if (mode === 'study') {
+    selectedId = id;
+    playTone('pop');
+    renderAll();
+    speakStudyInfo();
+    return;
+  }
+  if (testAnswered || !testQueue.length) return;
+  const target = testQueue[testIdx];
+  const clicked = MAP_LOCATIONS.find(x => x.id === id);
+  const fb = document.getElementById('tFeedback');
+
+  if (id === target.id) {
+    tOk++;
+    testAnswered = true;
+    pinStatuses[target.id] = 'correct';
+    playTone('ok');
+    fb.className = 'test-feedback ok';
+    fb.textContent = `✅ Correct! ${target.name} (${target.state}) — ${target.ch}`;
+    speakText(`Correct! ${target.name} in ${target.state}.`);
+  } else {
+    tNo++;
+    pinStatuses[id] = 'wrong';
+    playTone('no');
+    fb.className = 'test-feedback no';
+    fb.textContent = `❌ That is ${clicked ? clicked.name : 'another site'}. Try again or click Hint!`;
+    speakText(`Not quite. That is ${clicked ? clicked.name : 'another site'}. Try again!`);
+  }
+  updateTestUI();
+  renderMapPins();
+}
+
+function startTest() {
+  testQueue = [...visibleLocs].sort(() => Math.random() - 0.5);
+  testIdx = 0; tOk = 0; tNo = 0;
+  pinStatuses = {}; testAnswered = false;
+  resetZoom();
+  renderAll();
+  loadTestQ();
+}
+
+function loadTestQ() {
+  testAnswered = false;
+  const fb = document.getElementById('tFeedback');
+  fb.className = 'test-feedback'; fb.textContent = '';
+
+  if (testIdx >= testQueue.length) {
+    const pct = testQueue.length ? Math.round((tOk / testQueue.length) * 100) : 0;
+    document.getElementById('tBadge').textContent = '🏆 CBSE MAP TEST COMPLETE';
+    document.getElementById('tPrompt').textContent = `Great job! You located ${tOk} out of ${testQueue.length} sites (${pct}%).`;
+    document.getElementById('tNextBtn').textContent = '↺ Restart Test';
+    return;
+  }
+
+  const target = testQueue[testIdx];
+  document.getElementById('tBadge').textContent = `🎯 ${target.ch} • ${target.type === 'geo' ? 'GEOGRAPHY' : 'HISTORY'}`;
+  document.getElementById('tPrompt').textContent = target.clue;
+  document.getElementById('tNextBtn').textContent = (testIdx === testQueue.length - 1) ? '🏁 Finish' : 'Next ▶';
+  updateTestUI();
+  renderMapPins();
+  speakText(target.clue);
+}
+
+function updateTestUI() {
+  document.getElementById('tProgress').textContent = `Question ${Math.min(testIdx + 1, testQueue.length)} / ${testQueue.length}`;
+  document.getElementById('tScore').textContent = `✅ ${tOk} | ❌ ${tNo}`;
+}
+
+function showTestHint() {
+  if (testIdx >= testQueue.length) return;
+  const target = testQueue[testIdx];
+  if (typeof target.x === 'number') focusOn(target.x, target.y, 2.3);
+  const fb = document.getElementById('tFeedback');
+  fb.className = 'test-feedback hint';
+  playTone('pop');
+  fb.textContent = `💡 Hint: Look in ${target.state} (${target.name.charAt(0)}...) — Map zoomed in!`;
+  speakText(`Hint: Look in ${target.state}.`);
+}
+
+function skipTestQ() {
+  if (testIdx >= testQueue.length) return;
+  pinStatuses[testQueue[testIdx].id] = 'correct';
+  testIdx++;
+  resetZoom();
+  loadTestQ();
+}
+
+function nextTestQ() {
+  if (testIdx >= testQueue.length) { startTest(); return; }
+  testIdx++;
+  resetZoom();
+  loadTestQ();
+}
+
+function renderAll() {
+  renderMapPins();
+  renderList();
+  renderStudyInfo();
+}
+
+loadRealIndiaMap();
+</script>
+</body>
+</html>

@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>3D Flash Cards Studio — Class 9 CBSE Social Science | Gyanu AI By Rishi Sir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;600;700;800;900&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #14050c;
+    --bg-maroon: #2a0a18;
+    --bg-wine: #451026;
+    --card-bg: rgba(48, 12, 28, 0.92);
+    --card-border: rgba(251, 191, 36, 0.38);
+    --gold: #fbbf24;
+    --gold-light: #fef08a;
+    --amber: #f59e0b;
+    --orange: #f97316;
+    --green: #22c55e;
+    --text-main: #fffbeb;
+    --text-muted: #e5c6cf;
+    --card-scale: 1;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+  }
+
+  /* Print Protection */
+  @media print {
+    body { display: none !important; }
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100%;
+    font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+    background: radial-gradient(circle at 50% 15%, #4a122a 0%, #240814 55%, #12040a 100%);
+    color: var(--text-main);
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar { height: 6px; width: 6px; }
+  ::-webkit-scrollbar-track { background: rgba(20, 5, 12, 0.7); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #d97706, #fbbf24); border-radius: 999px; }
+
+  body.focus-mode .focus-hide { display: none !important; }
+  body.focus-mode .studio-main { max-width: 900px; padding-top: 12px; }
+
+  /* Sticky Top Navbar */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: linear-gradient(135deg, rgba(28, 6, 16, 0.96), rgba(66, 15, 37, 0.94));
+    backdrop-filter: blur(14px);
+    border-bottom: 1.5px solid rgba(251, 191, 36, 0.45);
+    padding: 9px 16px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.48);
+  }
+  .nav-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-ico {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: rgba(251, 191, 36, 0.16);
+    border: 1.5px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.35rem;
+    box-shadow: 0 0 18px rgba(251, 191, 36, 0.28);
+  }
+  .brand-titles h1 { font-size: 0.98rem; font-weight: 800; color: var(--gold-light); line-height: 1.2; }
+  .brand-titles p { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; }
+
+  .nav-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .nav-pill {
+    background: rgba(251, 191, 36, 0.14);
+    border: 1.2px solid rgba(251, 191, 36, 0.48);
+    color: var(--gold-light);
+    padding: 5px 11px; border-radius: 999px;
+    font-size: 0.74rem; font-weight: 700;
+    cursor: pointer; font-family: inherit; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 5px;
+    transition: all 0.16s;
+  }
+  .nav-pill:hover { background: rgba(251, 191, 36, 0.26); transform: translateY(-1px); }
+  .nav-pill.focus-active { background: #ec4899; color: #fff; border-color: #fbcfe8; }
+  .nav-pill.home-pill { background: linear-gradient(135deg, #d97706, #f59e0b); color: #1c0711; border-color: #fef08a; font-weight: 800; }
+  .nav-pill.wa-pill { background: linear-gradient(135deg, #16a34a, #22c55e); color: #ffffff; border-color: #86efac; }
+
+  /* Main Container */
+  .studio-main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 14px 16px 40px;
+  }
+
+  /* Progress Box */
+  .prog-card {
+    background: linear-gradient(135deg, rgba(74, 18, 42, 0.88), rgba(28, 6, 16, 0.94));
+    border: 1.5px solid var(--card-border);
+    border-radius: 18px;
+    padding: 11px 15px;
+    margin-bottom: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .prog-row { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 700; color: var(--gold-light); margin-bottom: 5px; }
+  .prog-row.all-p { color: #fde68a; }
+  .prog-track { width: 100%; height: 7px; background: rgba(255,255,255,0.14); border-radius: 999px; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f59e0b, #fbbf24, #22c55e); border-radius: 999px; transition: width 0.35s ease; }
+  .prog-fill.gold-f { background: linear-gradient(90deg, #d97706, #fbbf24, #fef08a); }
+
+  /* 2-Book Switcher */
+  .book-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .book-tab {
+    background: rgba(42, 10, 24, 0.84);
+    border: 1.5px solid rgba(251, 191, 36, 0.32);
+    border-radius: 15px;
+    padding: 10px 14px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+  }
+  .book-tab .b-ico { font-size: 1.45rem; }
+  .book-tab strong { display: block; font-size: 0.9rem; color: #ffffff; }
+  .book-tab small { font-size: 0.7rem; color: var(--gold); }
+  .book-tab.active {
+    background: linear-gradient(135deg, #d97706 0%, #fbbf24 100%);
+    border-color: #fef08a;
+    box-shadow: 0 8px 22px rgba(245, 158, 11, 0.38);
+  }
+  .book-tab.active strong, .book-tab.active small { color: #1c0711; }
+
+  /* Chapter Strip */
+  .chapters-strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .ch-pill {
+    flex-shrink: 0;
+    background: rgba(42, 10, 24, 0.88);
+    border: 1.3px solid rgba(251, 191, 36, 0.32);
+    color: #fffbeb;
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ch-pill.active {
+    background: linear-gradient(135deg, #9d174d, #e11d48);
+    color: #ffffff;
+    border-color: #fef08a;
+    font-weight: 800;
+    box-shadow: 0 4px 16px rgba(225, 29, 72, 0.42);
+  }
+  .ch-mini-badge {
+    font-size: 0.65rem;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.3);
+  }
+
+  /* 4-Tab Smart Filter Bar */
+  .filter-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+  .flt-btn {
+    background: rgba(34, 8, 20, 0.9);
+    border: 1.3px solid rgba(251, 191, 36, 0.3);
+    color: var(--text-muted);
+    padding: 8px 6px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.16s;
+  }
+  .flt-btn.active { background: linear-gradient(135deg, #d97706, #fbbf24); color: #1c0711; border-color: #fef08a; font-weight: 800; }
+  .flt-btn.flt-rev.active { background: linear-gradient(135deg, #ea580c, #f97316); color: #ffffff; border-color: #fed7aa; }
+  .flt-btn.flt-done.active { background: linear-gradient(135deg, #15803d, #22c55e); color: #ffffff; border-color: #86efac; }
+
+  /* Tools Row */
+  .tools-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .card-counter {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--gold-light);
+    background: rgba(251, 191, 36, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    padding: 5px 13px;
+    border-radius: 999px;
+  }
+  .tool-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .t-btn {
+    background: rgba(251, 191, 36, 0.14);
+    border: 1.2px solid rgba(251, 191, 36, 0.45);
+    color: var(--gold-light);
+    padding: 6px 11px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .t-btn.on { background: var(--gold); color: #1c0711; border-color: var(--gold-light); font-weight: 800; }
+
+  /* 3D Flashcard Stage */
+  .card-stage {
+    perspective: 1600px;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto 14px;
+  }
+  .flashcard {
+    position: relative;
+    width: 100%;
+    min-height: 295px;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: pointer;
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+
+  .card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 24px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+  }
+  .card-front {
+    background: linear-gradient(155deg, rgba(72, 16, 40, 0.96), rgba(26, 6, 15, 0.98));
+    border: 2px solid rgba(251, 191, 36, 0.55);
+  }
+  .card-back {
+    background: linear-gradient(155deg, rgba(22, 58, 38, 0.96), rgba(10, 28, 18, 0.98));
+    border: 2px solid rgba(34, 197, 94, 0.65);
+    transform: rotateY(180deg);
+  }
+
+  .face-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .face-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 11px;
+    border-radius: 999px;
+    background: rgba(251, 191, 36, 0.18);
+    color: var(--gold-light);
+    border: 1px solid rgba(251, 191, 36, 0.5);
+  }
+  .card-back .face-label {
+    background: rgba(34, 197, 94, 0.2);
+    color: #86efac;
+    border-color: rgba(34, 197, 94, 0.55);
+  }
+  .status-pill {
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .st-new { background: rgba(255, 255, 255, 0.12); color: var(--text-muted); }
+  .st-rev { background: rgba(249, 115, 22, 0.25); color: #fdba74; border: 1px solid #f97316; }
+  .st-done { background: rgba(34, 197, 94, 0.25); color: #86efac; border: 1px solid #22c55e; }
+
+  .face-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 18px 8px;
+    font-size: calc(1.18rem * var(--card-scale));
+    font-weight: 700;
+    line-height: 1.5;
+    color: #fffbeb;
+  }
+  .card-back .face-content {
+    color: #ecfdf5;
+    font-size: calc(1.14rem * var(--card-scale));
+  }
+
+  .face-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+  .speak-mini {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    color: var(--gold-light);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* 2-Button Active Recall Row */
+  .recall-row {
+    max-width: 720px;
+    margin: 0 auto 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .recall-btn {
+    padding: 13px 14px;
+    border-radius: 15px;
+    border: 1.6px solid transparent;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: transform 0.15s, box-shadow 0.2s;
+  }
+  .recall-btn:active { transform: scale(0.97); }
+  .btn-mastered {
+    background: linear-gradient(135deg, #15803d, #22c55e);
+    color: #ffffff;
+    border-color: #86efac;
+    box-shadow: 0 8px 22px rgba(34, 197, 94, 0.3);
+  }
+  .btn-review {
+    background: linear-gradient(135deg, #c2410c, #f97316);
+    color: #ffffff;
+    border-color: #fdba74;
+    box-shadow: 0 8px 22px rgba(249, 115, 22, 0.3);
+  }
+
+  /* Navigation Row */
+  .nav-row {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .nav-btn {
+    flex: 1;
+    padding: 11px 14px;
+    border-radius: 13px;
+    background: rgba(42, 10, 24, 0.9);
+    border: 1.4px solid var(--card-border);
+    color: var(--gold-light);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .nav-btn.flip-main {
+    background: linear-gradient(135deg, #d97706, #fbbf24);
+    color: #1c0711;
+    border-color: #fef08a;
+  }
+
+  .empty-state {
+    max-width: 720px;
+    margin: 18px auto;
+    padding: 36px 20px;
+    text-align: center;
+    background: rgba(42, 10, 24, 0.88);
+    border: 1.6px dashed var(--gold);
+    border-radius: 22px;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  .portal-footer {
+    text-align: center;
+    padding: 16px 14px;
+    margin-top: 26px;
+    background: rgba(16, 4, 10, 0.9);
+    border-top: 1px solid rgba(251, 191, 36, 0.25);
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+  .portal-footer strong { color: var(--gold-light); }
+
+  @media (max-width: 680px) {
+    .prog-card, .book-tabs { grid-template-columns: 1fr; }
+    .filter-bar { grid-template-columns: repeat(2, 1fr); }
+    .flashcard { min-height: 265px; }
+    .card-face { padding: 18px 16px; }
+    .recall-btn { font-size: 0.82rem; padding: 11px 10px; }
+  }
+
+  /* Domain Lock Screen */
+  .lock-screen {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #12040a;
+    color: #fffbeb;
+    padding: 24px;
+    text-align: center;
+  }
+  .lock-card {
+    background: #2a0a18;
+    border: 2px solid #ef4444;
+    border-radius: 22px;
+    padding: 32px 24px;
+    max-width: 480px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  }
+  .lock-card h1 { color: #f87171; font-size: 1.4rem; margin-bottom: 10px; }
+  .lock-card p { color: #e5c6cf; font-size: 0.92rem; margin-bottom: 12px; line-height: 1.5; }
+
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-ico">🃏</div>
+      <div class="brand-titles">
+        <h1>3D Flash Cards Studio — Class 9 CBSE SST</h1>
+        <p>New Syllabus 2026–27 • 2 Books • 15 Chapters • 750 Cards</p>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-pill" id="focusBtn" onclick="toggleFocusMode()">⛶ फोकस मोड</button>
+      <a href="index.html" class="nav-pill home-pill">🏠 Home</a>
+      <a href="https://wa.me/919251477188?text=Hello%20Rishi%20Sir!%20I%20am%20studying%20Class%209%20CBSE%20SST%20Flashcards." target="_blank" rel="noopener noreferrer" class="nav-pill wa-pill">💬 WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<main class="studio-main">
+  <!-- Dual Progress Bar -->
+  <section class="prog-card focus-hide">
+    <div>
+      <div class="prog-row"><span id="chProgTxt">📘 Chapter: 0 / 50 Mastered</span><span id="chProgPct">0%</span></div>
+      <div class="prog-track"><div class="prog-fill" id="chProgFill"></div></div>
+    </div>
+    <div>
+      <div class="prog-row all-p"><span id="allProgTxt">🏆 Total Portal: 0 / 750 Mastered</span><span id="allProgPct">0%</span></div>
+      <div class="prog-track"><div class="prog-fill gold-f" id="allProgFill"></div></div>
+    </div>
+  </section>
+
+  <!-- 2-Book Switcher -->
+  <section class="book-tabs focus-hide">
+    <button class="book-tab active" id="tab_part1" onclick="switchBook('part1')">
+      <span class="b-ico">📘</span>
+      <div>
+        <strong>Book-1: Part 1</strong>
+        <small>9 Chapters • 450 Flashcards</small>
+      </div>
+    </button>
+    <button class="book-tab" id="tab_part2" onclick="switchBook('part2')">
+      <span class="b-ico">📗</span>
+      <div>
+        <strong>Book-2: Part 2</strong>
+        <small>6 Chapters • 300 Flashcards</small>
+      </div>
+    </button>
+  </section>
+
+  <!-- Chapter Pills -->
+  <section class="chapters-strip focus-hide" id="chaptersStrip"></section>
+
+  <!-- 4-Tab Smart Filter Bar -->
+  <section class="filter-bar">
+    <button class="flt-btn active" id="flt_all" onclick="setFilter('all')">📚 All</button>
+    <button class="flt-btn" id="flt_unread" onclick="setFilter('unread')">🆕 Unread</button>
+    <button class="flt-btn flt-rev" id="flt_review" onclick="setFilter('review')">🔁 फिर से पढ़ें</button>
+    <button class="flt-btn flt-done" id="flt_done" onclick="setFilter('done')">✅ याद हो गया</button>
+  </section>
+
+  <!-- Controls Row -->
+  <section class="tools-row">
+    <span class="card-counter" id="cardCounter">Card 1 / 50</span>
+    <div class="tool-btns">
+      <button class="t-btn" id="voiceBtn" onclick="toggleAutoVoice()">🔊 Auto-Voice: OFF</button>
+      <button class="t-btn" onclick="shuffleDeck()">🔀 Shuffle</button>
+      <button class="t-btn" onclick="changeScale(-0.1)">A-</button>
+      <button class="t-btn" onclick="changeScale(0.1)">A+</button>
+    </div>
+  </section>
+
+  <!-- 3D Card Area -->
+  <div id="deckArea">
+    <section class="card-stage" id="cardStage">
+      <div class="flashcard" id="flashcard" onclick="flipCard()">
+        <div class="card-face card-front">
+          <div class="face-top">
+            <span class="face-label" id="frontTag">❓ QUESTION</span>
+            <span class="status-pill st-new" id="statusPillFront">🆕 New</span>
+          </div>
+          <div class="face-content" id="qText">Loading...</div>
+          <div class="face-bottom">
+            <span>👆 Tap card or press Space to flip</span>
+            <button class="speak-mini" onclick="event.stopPropagation(); speakCurrent('q')">🔊 Listen Q</button>
+          </div>
+        </div>
+
+        <div class="card-face card-back">
+          <div class="face-top">
+            <span class="face-label">💡 ANSWER</span>
+            <span class="status-pill st-new" id="statusPillBack">🆕 New</span>
+          </div>
+          <div class="face-content" id="aText">Loading...</div>
+          <div class="face-bottom">
+            <span>👈 Swipe or choose recall below</span>
+            <button class="speak-mini" onclick="event.stopPropagation(); speakCurrent('a')">🔊 Listen A</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-Button Active Recall -->
+    <section class="recall-row">
+      <button class="recall-btn btn-review" onclick="markCard('review')">🔁 फिर से पढ़ें (Phir Se Pade)</button>
+      <button class="recall-btn btn-mastered" onclick="markCard('done')">✅ याद हो गया (Mastered)</button>
+    </section>
+
+    <!-- Prev / Flip / Next -->
+    <section class="nav-row">
+      <button class="nav-btn" id="prevBtn" onclick="prevCard()">◀ Previous</button>
+      <button class="nav-btn flip-main" onclick="flipCard()">🔄 Flip Card</button>
+      <button class="nav-btn" id="nextBtn" onclick="nextCard()">Next ▶</button>
+    </section>
+  </div>
+
+  <div class="empty-state" id="emptyState" style="display:none;">
+    🎉 इस फ़िल्टर में कोई कार्ड बाकी नहीं है! कृपया 'All' टैब चुनें या अगला अध्याय खोलें।
+  </div>
+</main>
+
+<footer class="portal-footer focus-hide">
+  © 2026 <strong>Gyanu AI By Rishi Sir</strong> • Class 9 CBSE Social Science (2026–27) • WhatsApp: 9251477188
+</footer>
+
+<script>
+/* ==================== DOMAIN LOCK SECURITY ==================== */
+(function enforceDomainLock() {
+  const allowedDomains = [
+    'cbse9sstbyrishisir.vercel.app',
+    'www.cbse9sstbyrishisir.vercel.app',
+    'localhost',
+    '127.0.0.1'
+  ];
+  const currentHost = window.location.hostname.toLowerCase();
+  if (!allowedDomains.includes(currentHost)) {
+    document.body.innerHTML = `
+      <div class="lock-screen">
+        <div class="lock-card">
+          <h1>🔒 Unauthorized Copy Detected</h1>
+          <p>This educational web application is protected and authorized to run only on the official <strong>GYANU AI by Rishi Sir</strong> portal (<strong>cbse9sstbyrishisir.vercel.app</strong>).</p>
+          <p style="font-size:0.82rem;color:#fbbf24;margin-top:16px;">© 2026 Gyanu AI by Rishi Sir. All Rights Reserved.</p>
+        </div>
+      </div>
+    `;
+    throw new Error('Unauthorized Domain');
+  }
+})();
+
+/* ==================== FULL SOURCE-CODE SAFETY SHIELD ==================== */
+(function(){
+  const block = e => { e.preventDefault(); e.stopPropagation(); return false; };
+  document.addEventListener('contextmenu', block);
+  document.addEventListener('dragstart', block);
+  document.addEventListener('selectstart', block);
+  document.addEventListener('copy', block);
+  document.addEventListener('cut', block);
+  document.addEventListener('keydown', e => {
+    const k = (e.key || '').toLowerCase();
+    if (
+      e.key === 'F12' || e.keyCode === 123 ||
+      ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c', 'k'].includes(k)) ||
+      ((e.ctrlKey || e.metaKey) && ['u', 's', 'p', 'c', 'a', 'x'].includes(k))
+    ) {
+      return block(e);
+    }
+  }, true);
+})();
+
+const DATA = {"part1":{"label":"Book-1 (Part 1)","title":"Understanding Society: India and Beyond — Part 1","chapters":[{"book":"part1","num":1,"name":"Understanding Social Science","tag":"pol","subject":"Foundation","cards":[{"q":"Do you know who prepared these flashcards for you?","a":"Yes, Gyanu AI By Rishi Sir."},{"q":"What is the systematic study of human society called?","a":"Social Science"},{"q":"Unlike subjects like Physics or Biology, what does Social Science focus on?","a":"Society, institutions, cultures, and human interactions"},{"q":"Which Indian philosophical tradition explains nature as an interconnected system of five elements?","a":"Pañchamahābhūtas"},{"q":"What Sanskrit phrase expresses the interconnectedness of all human societies?","a":"Vasudhaiva kutumbakam"},{"q":"Which ancient Indian text examined administration, economic management, and taxation?","a":"The Arthaśhāstra"},{"q":"Who is the attributed author of the Arthaśhāstra?","a":"Kautilya"},{"q":"How many years ago was the Arthaśhāstra approximately composed?","a":"2,300 years ago"},{"q":"In the Pañchamahābhūtas, what does 'Prithvī' represent?","a":"Earth"},{"q":"In the Pañchamahābhūtas, what does 'Āpaḥ' represent?","a":"Water"},{"q":"In the Pañchamahābhūtas, what does 'Agni' represent?","a":"Fire"},{"q":"In the Pañchamahābhūtas, what does 'Vāyu' represent?","a":"Air"},{"q":"In the Pañchamahābhūtas, what does 'ākāśha' represent?","a":"Space"},{"q":"Which Social Science discipline studies the location and distribution of places?","a":"Geography"},{"q":"Which discipline examines the human past and societal changes over time?","a":"History"},{"q":"Which discipline analyses systems of governance, power, and citizen rights?","a":"Political Science"},{"q":"Which discipline explores how societies use limited resources to meet needs?","a":"Economics"},{"q":"What is the term for information collected by actual observation or experimentation?","a":"Empirical evidence"},{"q":"What are material remains like monuments and excavated sites called?","a":"Archaeological sources"},{"q":"What are written records like travelogues and correspondence called?","a":"Literary sources"},{"q":"What term refers to the study of inscriptions on pillars or temples?","a":"Epigraphy"},{"q":"What term refers to the study of coins as a historical source?","a":"Numismatics"},{"q":"Which Indian system embodies grassroots democracy in local development planning?","a":"Panchayati Raj"},{"q":"In early Indian political thought, what term refers to moral duty?","a":"Dharma"},{"q":"In early Indian political thought, what term refers to economic well-being?","a":"Artha"},{"q":"What is the ancient Indian term for the duties of a ruler?","a":"Rājadharma"},{"q":"Which ancient Tamil text is a primary example of ethical wisdom?","a":"Tirukkural"},{"q":"Which Veda manuscript is showcased as a literary source in the text?","a":"Samaveda"},{"q":"What material is the figurine from the Sindhu-Sarasvati Civilisation made of?","a":"Terracotta"},{"q":"Which 4th-century CE Indian king's coin is featured in Chapter 1?","a":"King Samudragupta"},{"q":"Which Mughal emperor's coin features the zodiac sign 'Sagittarius'?","a":"Jahangir"},{"q":"What is the function of 'The Big Questions' at the start of chapters?","a":"Outlining the key learning goals"},{"q":"What feature in the textbook provides access to interactive digital content?","a":"QR codes"},{"q":"Which section contains activities designed to help students learn through experience?","a":"Let’s Explore"},{"q":"Which textbook section highlights intriguing and lesser-known facts?","a":"Don't Miss Out"},{"q":"What feature helps students recall knowledge from earlier grades?","a":"Let's Recall"},{"q":"What textbook tool helps strengthen spatial understanding of historical events?","a":"Let's Map"},{"q":"Which section helps develop critical thinking by asking 'how' and 'why'?","a":"Let's Analyse"},{"q":"What feature shows patterns of change and continuity over time?","a":"Timelines"},{"q":"Which section at the end of every chapter summarises core ideas?","a":"Before we move on"},{"q":"In Geography, what are the two main perspectives integrated for a holistic approach?","a":"Spatial and temporal perspectives"},{"q":"Which tradition in Bharat preserves cultural memory through stories and values?","a":"itihāsa-purāņa"},{"q":"What scientific method is used to establish timelines for Material remains?","a":"Carbon-14 dating"},{"q":"What are documents that record family lineage and ancestry called?","a":"Genealogical records"},{"q":"In ancient Indian thought, how was political power primarily viewed?","a":"As a responsibility"},{"q":"What remains a central national goal within the field of Economics?","a":"Economic development"},{"q":"How does Social Science help citizens in a democratic society?","a":"Preparing them to participate responsibly in civic life"},{"q":"What does the idea of 'Vasudhaiva Kutumbakam' translate to in English?","a":"The world is one family"},{"q":"Which discipline helps identify the causes and effects of market price changes?","a":"Economics"},{"q":"What is the primary role of a 'social scientist' when gathering information?","a":"Developing explanations supported by evidence from multiple sources"}]},{"book":"part1","num":2,"name":"Shaping of the Earth's Surface","tag":"geo","subject":"Geography","cards":[{"q":"Do you know who prepared these flashcards for you?","a":"Yes, Gyanu AI By Rishi Sir."},{"q":"Which theory explains the movement of the Earth's crust?","a":"The theory of plate tectonics."},{"q":"Who is credited with providing the theory of plate tectonics?","a":"W.J. Morgan."},{"q":"Name the three main layers of the Earth.","a":"Crust, mantle, and core."},{"q":"What is the outermost layer of the Earth called?","a":"The crust."},{"q":"Which layer consists of the crust and upper mantle?","a":"The lithosphere."},{"q":"What is the semi-molten layer beneath the lithosphere called?","a":"The asthenosphere."},{"q":"What causes the movement of tectonic plates?","a":"Convection currents in the mantle."},{"q":"What type of boundary forms when two plates collide?","a":"Convergent boundary."},{"q":"What boundary is formed when plates move away from each other?","a":"Divergent boundary."},{"q":"What is a transform boundary?","a":"Where plates slide past each other."},{"q":"Which mountains form when two continental plates collide?","a":"Fold mountains."},{"q":"Give an example of a transform boundary in the USA.","a":"San Andreas Fault."},{"q":"What is the area around the Pacific Ocean known for volcanoes?","a":"The Ring of Fire."},{"q":"Where is India's only mud volcano located?","a":"Baratang Island, Andaman and Nicobar."},{"q":"Define weathering.","a":"Breaking down of rocks without movement."},{"q":"What are the three main types of weathering?","a":"Physical, chemical, and biological."},{"q":"What is the primary difference between weathering and erosion?","a":"Erosion involves the movement of material."},{"q":"Name four agents of erosion.","a":"Water, wind, ice, and waves."},{"q":"What is the process of leveling the Earth's surface called?","a":"Gradation."},{"q":"In which river course do waterfalls usually form?","a":"The upper course."},{"q":"What is a meander?","a":"A winding curve or bend in a river."},{"q":"What landform is created by sediment deposition at a river's mouth?","a":"A delta."},{"q":"Name the world's famous delta mentioned in the text.","a":"The Sundarbans delta."},{"q":"What is a beach?","a":"Landform of sand/pebbles along a shoreline."},{"q":"List two landforms created by coastal erosion.","a":"Sea arches and sea stacks."},{"q":"What shape of valley is formed by glacial erosion?","a":"U-shaped valley."},{"q":"What are cirques?","a":"Bowl-shaped depressions at a glacier's head."},{"q":"What is the debris deposited by a glacier called?","a":"Moraine."},{"q":"What are yardangs?","a":"Streamlined rock ridges carved by wind."},{"q":"What is the shape of a barchan dune?","a":"Crescent-shaped."},{"q":"What is Karst topography?","a":"Unique landforms created by underground water."},{"q":"Name the icicle-shaped formation hanging from cave ceilings.","a":"Stalactite."},{"q":"What is a stalagmite?","a":"Formation rising from a cave floor."},{"q":"How is a sinkhole formed?","a":"Ground collapses into an underground cavity."},{"q":"What is a major cause of landslides?","a":"Heavy rainfall or ground shaking."},{"q":"Define an avalanche.","a":"Sudden instability of snow on steep slopes."},{"q":"What does the acronym GLOF stand for?","a":"Glacial Lake Outburst Flood."},{"q":"What causes dust storms?","a":"Strong winds lifting loose, dry soil."},{"q":"What is contouring in soil conservation?","a":"Digging trenches along hillside contour lines."},{"q":"What is bunding?","a":"Earthen embankments built to slow surface run-off."},{"q":"What is the purpose of terracing?","a":"Creating level steps to prevent soil erosion."},{"q":"What was the Sanskrit name for earthquakes in ancient times?","a":"Bhukampa."},{"q":"What are ventifacts?","a":"Rocks polished and shaped by wind-blown sand."},{"q":"What happens at a mid-ocean ridge?","a":"Magma rises and forms new crust."},{"q":"Which layer of the Earth is the densest?","a":"The inner core."},{"q":"What thickness does the continental crust reach?","a":"30 to 40 km."},{"q":"How thick is the oceanic crust approximately?","a":"5 to 7 km."},{"q":"What agent creates oxbow lakes?","a":"Running water (rivers)."},{"q":"What is the major impact of soil erosion for farmers?","a":"Loss of fertile topsoil and lower yields."}]},{"book":"part1","num":3,"name":"Atmosphere and Climate","tag":"geo","subject":"Geography","cards":[{"q":"Do you know who prepared these flashcards for you?","a":"Yes, Gyanu AI By Rishi Sir."},{"q":"What is the blanket of air surrounding the Earth called?","a":"The atmosphere."},{"q":"Which force holds the atmosphere around the Earth?","a":"Gravity."},{"q":"What is the approximate percentage of Nitrogen in the atmosphere?","a":"78%."},{"q":"What is the approximate percentage of Oxygen in the atmosphere?","a":"21%."},{"q":"On what basis are the major layers of the atmosphere defined?","a":"Changes in temperature and density with altitude."},{"q":"In which atmospheric layer do almost all weather phenomena occur?","a":"Troposphere."},{"q":"What is the average height of the troposphere?","a":"About 12 kilometres."},{"q":"Which atmospheric layer contains the ozone gas?","a":"Stratosphere."},{"q":"Why is the stratosphere ideal for flying aeroplanes?","a":"It is free of clouds and weather disturbances."},{"q":"In which layer do most meteorites burn up upon entry?","a":"Mesosphere."},{"q":"What happens to the temperature in the thermosphere as altitude increases?","a":"It rises very rapidly."},{"q":"Which sub-layer of the thermosphere helps with radio transmission?","a":"Ionosphere."},{"q":"What is the name of the uppermost layer of the atmosphere?","a":"Exosphere."},{"q":"What do we call the colourful light displays seen near the poles?","a":"Auroras."},{"q":"Term: Weather","a":"Definition: Hour-to-hour and day-to-day conditions of the atmosphere."},{"q":"What is the minimum extended period typically used to define climate?","a":"30 years or more."},{"q":"Concept: Insolation","a":"Definition: The incoming solar energy intercepted by the Earth."},{"q":"How does temperature generally change moving from the equator to the poles?","a":"It decreases."},{"q":"What term refers to the presence of water vapour in the air?","a":"Humidity."},{"q":"Where is atmospheric pressure the highest?","a":"At sea level."},{"q":"What creates a low-pressure area on the Earth's surface?","a":"Heated air rising due to high temperatures."},{"q":"In which direction does air always move regarding pressure areas?","a":"From high-pressure areas to low-pressure areas."},{"q":"What is a 'sea breeze'?","a":"Local wind blowing from sea to land during the day."},{"q":"How many distinct seasons does the Indian Meteorological Department recognize?","a":"Four."},{"q":"From which language is the word 'monsoon' derived?","a":"Arabic (from the word 'mausim')."},{"q":"What is the literal meaning of the Arabic word 'mausim'?","a":"Season."},{"q":"During which months does the South-West Monsoon generally occur in India?","a":"June to September."},{"q":"Which Indian state primarily receives rainfall from the North-East Monsoon?","a":"Tamil Nadu."},{"q":"Traditional Indian Calendar: How many seasons (rtus) are recognized?","a":"Six."},{"q":"Which traditional Indian season corresponds to March and April?","a":"Vasanta."},{"q":"What is the traditional Indian season 'Grishma'?","a":"Summer (May to June)."},{"q":"What are 'nakshatras' in the context of Indian rainfall prediction?","a":"Lunar mansions used to divide the sky into 27 parts."},{"q":"Which mission aims to position India as a global leader in weather sciences?","a":"Mission Mausam."},{"q":"What does 'climate change' refer to?","a":"Long-term changes in weather patterns caused mainly by human activity."},{"q":"Name three common greenhouse gases mentioned in the text.","a":"Carbon dioxide, methane, and nitrous oxide."},{"q":"Concept: Carbon Footprint","a":"Definition: Total greenhouse gases released due to specific human activities."},{"q":"According to the Punjab Floods 2025 case study, what was a natural cause?","a":"Heavy monsoon rains intensified by western disturbances."},{"q":"What human-made factor aggravated the Punjab Floods of 2025?","a":"Weak river embankments and construction too close to rivers."},{"q":"Which ancient text traces the path of monsoon clouds over central India?","a":"Meghadutam by Kalidasa."},{"q":"What is the transition zone between the troposphere and stratosphere?","a":"Tropopause."},{"q":"What happens to the temperature as altitude increases in the mesosphere?","a":"It decreases."},{"q":"What is the primary cause of the South-West Monsoon?","a":"Unequal heating of the land and the sea."},{"q":"How are winds named?","a":"After the direction from which they blow."},{"q":"Which government body manages flood guidelines in India?","a":"National Disaster Management Authority (NDMA)."},{"q":"What are the coldest months in north-western India?","a":"December and January."},{"q":"Which ancient text contains scientific measurements of rainfall for revenue management?","a":"Kautilya's Arthashastra."},{"q":"Why don't we feel the significant force of air pressure?","a":"Internal body pressure exerts a counter-pressure."},{"q":"What results from the condensation of water vapour falling due to gravity?","a":"Precipitation."},{"q":"Under which mission were state-of-the-art monsoon prediction models developed?","a":"National Monsoon Mission (NMM)."}]},{"book":"part1","num":4,"name":"Early Humans and Beginning of Civilisation","tag":"his","subject":"History","cards":[{"q":"Do you know who prepared these flashcards for you?","a":"Yes, Gyanu AI By Rishi Sir."},{"q":"What discipline explores early human sites to uncover clues like tools and bones?","a":"Archaeology."},{"q":"How is 'Prehistory' generally defined in relation to human development?","a":"The period before the invention of writing."},{"q":"Which human ancestor was the first to migrate out of Africa around 2 million years ago?","a":"Homo erectus."},{"q":"What term is used for humans as 'tool makers' because of their cognitive abilities?","a":"Hominins."},{"q":"Which human species, appearing around 300,000 years ago, are known as modern humans?","a":"Homo sapiens."},{"q":"What is the meaning of the Latin name Homo habilis?","a":"Handy man."},{"q":"The 'Old Stone Age,' characterized by hunting and gathering, is also called the _____.","a":"Palaeolithic period."},{"q":"Which period is known as the 'New Stone Age' and saw the beginning of farming?","a":"Neolithic period."},{"q":"What specific type of tiny stone tools characterized the Mesolithic period?","a":"Microliths."},{"q":"The transition from hunting-gathering to a food-producing way of life is termed the _____.","a":"Neolithic Revolution."},{"q":"Which era follows the Neolithic and involves the use of copper and stone tools?","a":"Chalcolithic period."},{"q":"Where is the oldest known Neolithic site in the Indian subcontinent located?","a":"Mehrgarh (in present-day Pakistan)."},{"q":"What is the status of the Harappan script (Sindhu lipi) today?","a":"It remains undeciphered."},{"q":"Which two rivers drained the ancient region known as Mesopotamia?","a":"Euphrates and Tigris."},{"q":"What wedge-shaped writing system was developed by the Sumerians?","a":"Cuneiform."},{"q":"What were the tower-like, stepped pyramid temples in Mesopotamia called?","a":"Ziggurats."},{"q":"Which Akkadian king's records mention trade with 'Meluhha' (the Indus Valley)?","a":"King Sargon."},{"q":"What famous Babylonian legal compilation served as a model for future justice systems?","a":"The Code of Hammurabi."},{"q":"Why is ancient Egypt often described as the 'Gift of the Nile'?","a":"The river provided fertile mud (kemet) for agriculture."},{"q":"What material did ancient Egyptians use to create scrolls for writing?","a":"Papyrus."},{"q":"What was the purpose of the Egyptian process of mummification?","a":"To preserve the body for the spiritual double (ka)."},{"q":"Which artifact was crucial in deciphering Egyptian hieroglyphics in 1822?","a":"The Rosetta Stone."},{"q":"Along which two major rivers did the ancient Chinese civilisation flourish?","a":"Huang He (Yellow River) and Yangtze."},{"q":"What early Chinese artifacts were used to foretell the future and record symbols?","a":"Oracle bones (animal bones and tortoise shells)."},{"q":"Why was the Great Wall of China initially constructed from 680 BCE onwards?","a":"Protection against raids by nomadic tribes."},{"q":"Which ancient Chinese invention eventually became a major item of global trade?","a":"Silk."},{"q":"Which country was the first to introduce paper currency to the world?","a":"China."},{"q":"What name is given to the crescent-shaped region in West Asia with high agricultural potential?","a":"The Fertile Crescent."},{"q":"Term: Biological Evolution","a":"Definition: Gradual physical and genetic changes in human ancestors."},{"q":"Term: Cultural Evolution","a":"Definition: How humans adapted to surroundings using tools and technology."},{"q":"What term describes human-made material remains used to study the past?","a":"Archaeological sources (or artifacts)."},{"q":"Which site in Tamil Nadu is one of the oldest human settlements in India?","a":"Attirampakkam."},{"q":"What is the significance of the Bhimbetka site in Madhya Pradesh?","a":"It contains hundreds of painted rock shelters."},{"q":"Which Harappan site provides evidence of a ploughed field with double crop cultivation?","a":"Kalibangan."},{"q":"What weight system did the Harappans use for smaller units?","a":"A binary multiple system (1, 2, 4, 8, 16, etc.)."},{"q":"Which civilisation is credited with the invention of the 60-minute hour?","a":"The Sumerian (Mesopotamian) civilisation."},{"q":"The Egyptian term 'Kemet' refers to the 'black soil' deposited by which river?","a":"The Nile."},{"q":"In the Egyptian social hierarchy, who held the highest position as absolute ruler?","a":"The Pharaoh."},{"q":"What kind of script uses characters representing entire words rather than sounds?","a":"Logographic script (e.g., ancient Chinese)."},{"q":"Which precious green stone was carved into ritual objects by ancient Chinese artisans?","a":"Jade."},{"q":"What major trade network is named after China's famous textile export?","a":"The Silk Route."},{"q":"Which transition in human history laid the foundation for urban revolutions?","a":"The development of permanent village settlements."},{"q":"How did early humans communicate before the development of formal writing?","a":"Through cave art and symbolic communication."},{"q":"Which early human ancestor was the first to make stone tools 3.3 million years ago?","a":"Australopithecines."},{"q":"What is the primary scientific method used to establish the age of organic remains?","a":"Carbon-14 dating."},{"q":"In which African valley were significant fossils of Homo habilis discovered?","a":"Olduvai Gorge."},{"q":"What was the function of 'gabarbands' in early Harappan agriculture?","a":"Check dams used for irrigation."},{"q":"Which Harappan city is famous for its elaborate water harvesting and stone-cut tanks?","a":"Dholavira."},{"q":"What did the ancient Sumerians use a wedge-shaped 'stylus' for?","a":"Writing cuneiform marks into damp clay tablets."}]},{"book":"part1","num":5,"name":"State and Society up to 1000 CE","tag":"his","subject":"History","cards":[{"q":"Do you know who prepared these flashcards for you?","a":"Yes, Gyanu AI By Rishi Sir."},{"q":"Which text constitutes the earliest known corpus of Indian literature?","a":"The Rig Veda."},{"q":"What region is referred to as 'Sapta Sindhu' in the Rig Veda?","a":"Indus River, its five tributaries, and the Sarasvatī."},{"q":"Which early Vedic assembly primarily served a judicial function?","a":"The Sabhā."},{"q":"What was the larger Vedic assembly focused on policy decisions called?","a":"The Samiti."},{"q":"Which popular Vedic community gathering discussed warfare and political matters?","a":"The Vidhata."},{"q":"What term describes where a people ('jana') first settled its feet?","a":"Janapada."},{"q":"How many major political units (mahājanapadas) emerged around 600 BCE?","a":"Sixteen."},{"q":"Which mahājanapada, located in present-day Bihar, became the most powerful?","a":"Magadha."},{"q":"Who were the 'Vendar' in the context of ancient Tamilakam?","a":"The three crowned kings: Cheras, Cholas, and Pandyas."},{"q":"According to Kautilya, how many constituents ('Saptāmga') make up a State?","a":"Seven."},{"q":"What was the council of ministers advising the king called?","a":"Mantri-parishad."},{"q":"Which famous rock inscription preserves records of Maurya, Satrap, and Gupta rulers?","a":"Junagadh Rock Inscription."},{"q":"Who originally constructed the dam on Sudarshana Lake?","a":"Pushyagupta (under Chandragupta Maurya)."},{"q":"What were provinces called in Northern India during the Gupta period?","a":"Bhuktis."},{"q":"What was the Chola system of choosing village representatives using a pot?","a":"Kudavolai (ballot pot) system."},{"q":"Which inscription provides a vivid description of Chola village governance?","a":"Uttaramerur Inscription."},{"q":"In early Indian thought, what does the term 'Dharma' mean?","a":"Duty, obligation, righteousness, and moral conduct."},{"q":"What Vedic concept refers to the all-pervading cosmic order and harmony?","a":"Rita."},{"q":"What is the principle that all forms of consciousness are manifestations of one?","a":"Samatva (sameness)."},{"q":"List the four categories in the Varna system.","a":"Brāhmaņas, Kshatriyas, Vaishyas, and Shūdras."},{"q":"Which Rig Veda hymn first mentions the four social categories (Varnas)?","a":"Purushasūkta (Book 10)."},{"q":"What social structure emerged through endogamy and territorial differences?","a":"Jāti."},{"q":"What is the custom of marrying within one's own social group?","a":"Endogamy."},{"q":"Which term refers to a patrilineal lineage traced to a common ancestor?","a":"Gotra."},{"q":"List the four stages of life known as 'Āśhramas'.","a":"Brahmacharya, Grihastha, Vānaprastha, and Samnyāsa."},{"q":"What are the four goals of life known as 'Purushārthas'?","a":"Dharma, Artha, Kāma, and Moksha."},{"q":"What were the 'sixteen rites of passage' in early Indian society called?","a":"Shodasha samskāras."},{"q":"Name two prominent female sages mentioned in the Rig Veda.","a":"Apālā and Viśhvavārā (or Ghoșhā, Lopāmudrā)."},{"q":"Who was the daughter of Chandragupta II who ruled as a regent?","a":"Prabhāvatī Gupta."},{"q":"Who were the twelve saint-poets who praised Lord Vishņu?","a":"The Ālvārs."},{"q":"Who were the sixty-three saint-poets who praised Lord Shiva?","a":"The Nāyanmārs."},{"q":"What was the sacred relationship between a teacher and student called?","a":"Guru-shishya paramparā."},{"q":"Which ancient university was noted for its well-organized urban housing?","a":"Takshashila."},{"q":"In which year was Nalanda University established?","a":"427 CE."},{"q":"What was the typical tax rate on agricultural produce (the bhāga)?","a":"One-sixth of the produce."},{"q":"Which Chola king is credited with building the Grand Anicut (Kallanai)?","a":"Karikala Chola."},{"q":"What were the trans-regional land routes in ancient India called?","a":"Uttarāpatha and Dakshiņāpatha."},{"q":"What were the collective organizations of traders and artisans called?","a":"Shreņīs (Guilds)."},{"q":"Which early metallic coins were in circulation by 600 BCE?","a":"Silver punch-marked coins."},{"q":"Which guild carved the stone sculptures of the Great Stupa at Sanchi?","a":"Guild of ivory workers from Vidiśhā."},{"q":"What term refers to a paramount ruler exercising authority over the subcontinent?","a":"Chakravarti samrāț."},{"q":"What were Brahmin settlements receiving land grants under the Chalukyas called?","a":"Agrahārams."},{"q":"What is the concept of a pan-Indian territory in ancient texts?","a":"Jambudvīpa or Bhāratavarsha."},{"q":"Which minister was responsible for 'peace and war' in the Gupta period?","a":"Sāndhivigrahika."},{"q":"What were districts called in southern Indian records (like the Pallavas)?","a":"Koțțams or Nādus."},{"q":"What were the tax-free land grants to villages under the Pallavas called?","a":"Brahmadeya villages."},{"q":"Which Buddhist text describes eight stages of agricultural operations?","a":"Milindapañho."},{"q":"What is the Sanskrit term for the 'principle of sameness' in ethics?","a":"Samatva."},{"q":"Who was the 'Lok Nayak' who led mass movements in 1975?","a":"Jayaprakash Narayan."}]},{"book":"part1","num":6,"name":"Democracy","tag":"pol","subject":"Political Science","cards":[{"q":"Do you know who prepared these flashcards for you?","a":"Yes, Gyanu AI By Rishi Sir."},{"q":"What is the primary source of power in a democratic government?","a":"The citizens of the country."},{"q":"How many registered voters did India have in 2024?","a":"Over 96.8 crore voters."},{"q":"On which date was the Constitution of India adopted?","a":"26 November 1949."},{"q":"Which principle guarantees all adults the right to vote?","a":"Universal Adult Franchise."},{"q":"What is the minimum age for voting in India?","a":"18 years."},{"q":"Which Vedic assembly primarily served a judicial function?","a":"The Sabhā."},{"q":"Which large Vedic assembly focused on political policy decisions?","a":"The Samiti."},{"q":"How long did it take to draft the Indian Constitution?","a":"2 years, 11 months, and 18 days."},{"q":"Which article provides the procedure for amending the Constitution?","a":"Article 368."},{"q":"Which concept states that the state derives authority from people?","a":"Popular Sovereignty."},{"q":"Which principle ensures that everyone is equal before the law?","a":"The Rule of Law."},{"q":"How many distinct categories of Fundamental Rights exist in India?","a":"Six categories."},{"q":"Which article ensures free and compulsory education for children?","a":"Article 21A."},{"q":"Identify the three distinct organs of the Indian government.","a":"Legislature, Executive, and Judiciary."},{"q":"Which government organ is responsible for interpreting the laws?","a":"The Judiciary."},{"q":"Which government organ is responsible for implementing laws?","a":"The Executive."},{"q":"Which government organ is responsible for making laws?","a":"The Legislature."},{"q":"What does the legal abbreviation 'PIL' stand for?","a":"Public Interest Litigation."},{"q":"In which year was the Right to Information Act enacted?","a":"2005."},{"q":"Which system uses multiple parties to represent diverse interests?","a":"Multi-Party System."},{"q":"Which article protects the educational interests of weaker sections?","a":"Article 46."},{"q":"Which institution is commonly termed the 'fourth pillar of democracy'?","a":"The Media."},{"q":"In which democracy type do citizens participate in decision-making directly?","a":"Direct Democracy."},{"q":"In which democracy type do people elect their representatives?","a":"Representative Democracy."},{"q":"Which European country is a prominent example of direct democracy?","a":"Switzerland."},{"q":"Which system shares power between central and state governments?","a":"Federalism."},{"q":"Which term denotes the supreme and independent authority of State?","a":"Sovereignty."},{"q":"What does the abbreviation 'PESA' stand for?","a":"Panchayats Extension to Scheduled Areas."},{"q":"Which body is the primary decision-maker in tribal areas?","a":"The Gram Sabha."},{"q":"What is the minimum member count required for valid meetings?","a":"Quorum."},{"q":"In what year did UK women gain full voting rights?","a":"1928."},{"q":"In what year did US women secure the right to vote?","a":"1920."},{"q":"When were Indian women granted the right to vote?","a":"1950 (when the Constitution came into force)."},{"q":"Which article mandates 1/3rd women's reservation in Panchayats?","a":"Article 243(d)."},{"q":"Which article mandates 1/3rd women's reservation in Municipalities?","a":"Article 243(t)."},{"q":"How many Indian states provide 50% reservation for women?","a":"21 states."},{"q":"Between which years was the National Emergency imposed in India?","a":"1975 to 1977."},{"q":"Which socialist leader was popularly known as 'Lok Nayak'?","a":"Jayaprakash Narayan."},{"q":"On what specific grounds was the 1975 Emergency declared?","a":"Internal disturbance."},{"q":"Which program instils civic responsibility in young Indian citizens?","a":"National Cadet Corps (NCC)."},{"q":"What is the first hour of a parliamentary session called?","a":"Question Hour."},{"q":"Which Vedic text contains the Aikyamatya Sūktam?","a":"Rig Veda."},{"q":"Which small village committees manage specific tasks like irrigation?","a":"Variyams."},{"q":"Which 1996 act empowers Gram Sabhas in tribal regions?","a":"The PESA Act."},{"q":"What form of democracy is currently practiced in India?","a":"Representative Parliamentary Democracy."},{"q":"In a presidential democracy, the executive is accountable to _____.","a":"The people."},{"q":"What is a voluntary group functioning independently in society called?","a":"Civil Society."},{"q":"What does the Latin root 'superanus' mean in political terms?","a":"Supreme."},{"q":"Which mechanism prevents the concentration of power in one organ?","a":"Separation of Powers."}]},{"book":"part1","num":7,"name":"Elections","tag":"pol","subject":"Political Science","cards":[{"q":"Do you know who prepared these flashcards for you?","a":"Yes, Gyanu AI By Rishi Sir."},{"q":"What is an election?","a":"A process to exercise the right to vote."},{"q":"In which type of election do citizens vote directly?","a":"Direct Elections."},{"q":"In which type of election do representatives elect leaders?","a":"Indirect Elections."},{"q":"How often are Lok Sabha elections typically held?","a":"Every five years."},{"q":"What is the scientific study of elections called?","a":"Psephology."},{"q":"From which Greek word is 'psephology' derived?","a":"Psēphos, meaning pebble."},{"q":"What is the 'First-Past-The-Post' (FPTP) system?","a":"A plurality system where the most votes wins."},{"q":"Which system is used for Indian Presidential elections?","a":"Proportional Representation (PR)."},{"q":"How many Indian states have a bicameral legislature?","a":"Six states."},{"q":"What is the name of the Upper House in states?","a":"Vidhan Parishad (Legislative Council)."},{"q":"What formula is used to determine a PR quota?","a":"(Total valid votes) / (Seats+1)+1 minimum votes."},{"q":"Which law deals with the delimitation of constituencies?","a":"The Representation of the People Act, 1950."},{"q":"Which law governs the actual conduct of elections?","a":"The Representation of the People Act, 1951."},{"q":"What is the process of fixing territorial boundaries called?","a":"Delimitation."},{"q":"Under which Article is the Delimitation Commission established?","a":"Article 82."},{"q":"When was the Election Commission of India established?","a":"25 January 1950."},{"q":"Which Articles provide for the establishment of the ECI?","a":"Articles 324 to 329."},{"q":"Who supervises election work at the State level?","a":"Chief Electoral Officer."},{"q":"What does 'SIR' stand for in electoral rolls?","a":"Special Intensive Revision."},{"q":"What is the minimum voting age in India?","a":"18 years."},{"q":"What does 'ETPBS' stand for?","a":"Electronically Transmitted Postal Ballot System."},{"q":"Which group primarily uses the ETPBS system?","a":"Service voters."},{"q":"When is National Voters' Day celebrated?","a":"25 January."},{"q":"Which app allows reporting of election misconduct?","a":"cVIGIL App."},{"q":"Which app assists Persons with Disabilities in voting?","a":"Saksham App."},{"q":"Which app provides voter services like registration?","a":"Voter Helpline App."},{"q":"What feature helps visually impaired voters on EVMs?","a":"Braille markings."},{"q":"What inclusive initiative was introduced for seniors in 2024?","a":"Voting from home for citizens above 85."},{"q":"What is the 'VVPAT'?","a":"Voter Verifiable Paper Audit Trail."},{"q":"What is a party's list of promises called?","a":"Election Manifesto."},{"q":"What is the term for switching political parties?","a":"Defection."},{"q":"When was the Anti-Defection Law passed?","a":"1985."},{"q":"Which Amendment introduced the Anti-Defection Law?","a":"52nd Constitutional Amendment Act."},{"q":"Who decides on disqualification for defection?","a":"Speaker or Chairman of the House."},{"q":"A National Party must win at least how many states?","a":"Recognised in at least four states."},{"q":"What percentage of valid votes makes a National Party?","a":"At least 6% in four or more states."},{"q":"How many Lok Sabha seats must a National Party win?","a":"At least four seats."},{"q":"What does 'RUPP' stand for?","a":"Registered Unrecognised Political Parties."},{"q":"What was the first national coalition government?","a":"Janata Party (1977)."},{"q":"Which alliance is led by the BJP?","a":"National Democratic Alliance (NDA)."},{"q":"What does 'I.N.D.I.A.' stand for in alliances?","a":"Indian National Developmental Inclusive Alliance."},{"q":"What guidelines ensure fair election campaigns?","a":"Model Code of Conduct."},{"q":"What is a major digital challenge to elections?","a":"Fake news and misinformation."},{"q":"Who allocates symbols to political parties?","a":"Election Commission of India."},{"q":"Does FPTP require a candidate to get 50% votes?","a":"No, only the most votes among contestants."},{"q":"Which house is the 'Lower House' of Parliament?","a":"Lok Sabha."},{"q":"Which house is the 'Upper House' of Parliament?","a":"Rajya Sabha."},{"q":"What is the purpose of the IEVP?","a":"International cooperation in election management."},{"q":"How many registered voters did India have in 2024?","a":"Over 96.8 crore."}]},{"book":"part1","num":8,"name":"Building Blocks in Economics: The Problem of Choice","tag":"eco","subject":"Economics","cards":[{"q":"Do you know who prepared these flashcards for you?","a":"Yes, Gyanu AI By Rishi Sir."},{"q":"What is a market in economic terms?","a":"A physical or virtual place for buying and selling products."},{"q":"How are essentials like food and water classified in economics?","a":"Needs."},{"q":"What is the term for items like gadgets or luxury vacations?","a":"Wants."},{"q":"Human wants are described as _____ and constantly changing.","a":"Unlimited"},{"q":"Factors used to produce goods and services are called _____.","a":"Resources"},{"q":"What are the four primary factors of production?","a":"Land, labour, capital, and technology."},{"q":"Which economic problem arises from limited resources and unlimited wants?","a":"Scarcity."},{"q":"Term: Opportunity Cost","a":"The value of the next best alternative given up."},{"q":"What does a Production Possibility Curve (PPC) represent?","a":"Combinations of goods produced using all available resources efficiently."},{"q":"A Production Possibility Curve generally has a _____ slope.","a":"Downward"},{"q":"What do points located exactly on the PPC indicate?","a":"Maximum output produced through efficient use of resources."},{"q":"From which Greek word is 'Economics' derived?","a":"Oikonomia."},{"q":"In the Greek word oikonomia, what does 'oikos' mean?","a":"Household."},{"q":"In the Greek word oikonomia, what does 'nemein' mean?","a":"Management."},{"q":"What is the primary focus of the discipline of Economics?","a":"How choices are made by optimising limited resources."},{"q":"List four types of economic entities that interact in an economy.","a":"Consumers, producers, governments, and financial institutions."},{"q":"Which annual document reviews the performance of the Indian economy?","a":"Economic Survey of India."},{"q":"Which government body prepares the Economic Survey of India?","a":"Ministry of Finance."},{"q":"The Economic Survey is presented in Parliament before the _____.","a":"Union Budget"},{"q":"What are the three key questions every economy must address?","a":"What, how, and for whom to produce."},{"q":"The question 'What to produce' involves choosing between _____ uses.","a":"Competing"},{"q":"What is the opportunity cost of producing sugarcane instead of millets?","a":"The forgone water savings and improved soil health."},{"q":"Which key economic question deals with the distribution of goods?","a":"For whom to produce."},{"q":"A method using more workers and less machinery is _____.","a":"Labour-intensive"},{"q":"A method using more machines and technology is _____.","a":"Capital-intensive"},{"q":"Handicrafts and traditional agriculture usually rely on _____ methods.","a":"Labour-intensive"},{"q":"Steel and automobile manufacturing usually rely on _____ methods.","a":"Capital-intensive"},{"q":"What defines the mechanisms for production and consumption in a country?","a":"Economic system."},{"q":"In which system does a central authority make major economic decisions?","a":"Planned economy."},{"q":"Name two countries that are examples of planned economies.","a":"North Korea and Cuba."},{"q":"Which forces address the 'what' and 'how' in a market economy?","a":"Demand and supply."},{"q":"In a market economy, ownership of resources rests with _____.","a":"Individuals and private companies."},{"q":"What is the primary role of government in a market economy?","a":"Ensuring safety, law, and order."},{"q":"Which economic system combines features of market and planned economies?","a":"Mixed economy."},{"q":"In a mixed economy, who coexists and competes in the market?","a":"Government and the private sector."},{"q":"Name two countries that are examples of mixed economies.","a":"India and Sweden."},{"q":"What economic approach did India follow immediately after independence?","a":"State-led approach similar to a planned economy."},{"q":"In which year did India introduce major economic reforms?","a":"1991."},{"q":"What was a major result of the 1991 Indian economic reforms?","a":"Shift toward a more market-oriented system."},{"q":"Concept: Public Goods","a":"Services available to all citizens provided by the government."},{"q":"Give three examples of public goods.","a":"Parks, roads, and street lights."},{"q":"Why do private companies usually avoid providing public goods?","a":"They do not generate direct profit."},{"q":"Economic decisions by households are often made by _____ resources.","a":"Allocating"},{"q":"How does technology affect the 'how to produce' decision?","a":"Advanced technology encourages a shift toward automation."},{"q":"The problem of scarcity means resources are _____ in quantity.","a":"Limited"},{"q":"What does 'oikos' translate to in the context of economics?","a":"Household."},{"q":"What is the goal of a planned economy's central authority?","a":"Determining prices and the allocation of resources."},{"q":"Why is 'time' considered an economic resource?","a":"It is scarce and has alternative uses."},{"q":"Economics helps individuals make _____ decisions in a world of scarcity.","a":"Informed"}]},{"book":"part1","num":9,"name":"The Price Puzzle: What Drives the Market","tag":"eco","subject":"Economics","cards":[{"q":"Do you know who prepared these flashcards for you?","a":"Yes, Gyanu AI By Rishi Sir."},{"q":"What term describes the quantity of a product people are willing and able to buy at a specific price?","a":"Demand"},{"q":"According to the Law of Demand, what happens to quantity demanded when price increases?","a":"Quantity demanded decreases."},{"q":"What is the graphical representation of a demand schedule called?","a":"Demand curve"},{"q":"How is 'market demand' calculated in an economy?","a":"The sum of all individual demands."},{"q":"Which direction does a typical demand curve slope?","a":"Downward"},{"q":"What term refers to the ability or financial capacity to buy a product?","a":"Purchasing power"},{"q":"In economics, tea and coffee are examples of what type of related goods?","a":"Substitute goods"},{"q":"Goods generally used together, like cars and petrol, are called _____ goods.","a":"Complementary"},{"q":"If the price of a substitute good increases, how does it affect the demand for the original good?","a":"Demand for the original good increases."},{"q":"If the price of a complementary good rises, what happens to the demand for the related good?","a":"Demand for the related good decreases."},{"q":"Which economic principle states that utility decreases as more units of a product are consumed?","a":"Diminishing marginal utility"},{"q":"How does a rise in consumer income generally affect the demand for most goods?","a":"Demand increases."},{"q":"What factor causes the demand for sweaters to rise in winter regardless of price?","a":"Seasonality"},{"q":"If consumers expect prices to fall in the future, what happens to current demand?","a":"Current demand decreases."},{"q":"What term describes the quantity of a product sellers are willing to offer at a particular price?","a":"Supply"},{"q":"According to the Law of Supply, what is the relationship between price and quantity supplied?","a":"Direct relationship"},{"q":"Which direction does a typical supply curve slope?","a":"Upward"},{"q":"How does an improvement in technology typically affect the market supply of a product?","a":"Supply increases."},{"q":"If producers expect higher prices next month, what might they do to current supply?","a":"Hold back or decrease current supply."},{"q":"What is the point where quantity demanded equals quantity supplied called?","a":"Market equilibrium"},{"q":"What occurs in the market when quantity demanded exceeds quantity supplied?","a":"Excess demand (or shortage)"},{"q":"What is the result when quantity supplied is greater than quantity demanded?","a":"Excess supply (or surplus)"},{"q":"What is the price at which the market is 'cleared' called?","a":"Equilibrium price"},{"q":"Why is market equilibrium in the real world described as 'dynamic'?","a":"It constantly adjusts to changing external conditions."},{"q":"Which legal act allows the Indian government to cap prices on items like sanitisers during emergencies?","a":"Essential Commodities Act, 1955"},{"q":"What is a government-imposed maximum price that can be charged for a product?","a":"Price ceiling"},{"q":"What is the term for a government-imposed lower limit on a price, such as minimum wage?","a":"Price floor"},{"q":"What market structure exists when a single seller controls the entire supply of a product?","a":"Monopoly"},{"q":"What are goods provided by the government for all citizens, like street lights or national defense?","a":"Public goods"},{"q":"Why do private companies usually not provide public goods like parks?","a":"They do not generate direct profit."},{"q":"What term describes the accumulation of goods by sellers to wait for higher future prices?","a":"Hoarding"},{"q":"Which Indian regulatory body ensures transparency and stability in the banking sector?","a":"Reserve Bank of India (RBI)"},{"q":"Which authority regulates the securities market in India?","a":"Securities and Exchange Board of India (SEBI)"},{"q":"What does TRAI stand for in the context of Indian market regulators?","a":"Telecom Regulatory Authority of India"},{"q":"What is one negative effect of a government setting a price ceiling too low?","a":"Shortages or reduced producer incentives."},{"q":"What is the term for the illegal trade of regulated or banned goods?","a":"Black marketing"},{"q":"How do high compliance burdens, like excessive permits, affect 'ease of doing business'?","a":"They make it harder and more costly."},{"q":"What drives the 'Price Puzzle' in a free market economy?","a":"The interplay of demand and supply."},{"q":"If the price of mangoes is ₹150 and supply is high, what is the likely outcome?","a":"Price will eventually fall to reach equilibrium."},{"q":"What is the horizontal x-axis used for in a demand or supply curve graph?","a":"Quantity"},{"q":"What is the vertical y-axis used for in a demand or supply curve graph?","a":"Price"},{"q":"In the mango example, if Alex and Israt's demands are added to Srivalli's, what is formed?","a":"Market demand"},{"q":"Why do malls and shops announce discounts during specific times of the year?","a":"To increase quantity demanded during specific seasons."},{"q":"What describes the MEASURE of how much one unit of currency can buy?","a":"Purchasing power"},{"q":"Which group does a 'price ceiling' on medicines primarily aim to protect?","a":"Consumers (vulnerable and low-income groups)."},{"q":"What is the primary incentive for a supplier to increase quantity supplied as price rises?","a":"Higher profitability"},{"q":"Which term refers to the total money a business earns before expenses?","a":"Revenue"},{"q":"Does a higher number of sellers in a market usually cause prices to rise or fall?","a":"Fall"},{"q":"According to the text, India is currently the world's _____ largest economy.","a":"Fourth"}]}]},"part2":{"label":"Book-2 (Part 2)","title":"Understanding Society: India and Beyond — Part 2","chapters":[{"book":"part2","num":1,"name":"Oceans and Life","tag":"geo","subject":"Geography","cards":[{"q":"Do you know who prepared these flashcards for you?","a":"Yes, Gyanu AI By Rishi Sir."},{"q":"What is the traditional Indian cultural term for the ocean?","a":"Samudra"},{"q":"What collective term refers to physical landforms on the ocean floor?","a":"Submarine relief"},{"q":"What is the deepest known location on Earth?","a":"Mariana Trench"},{"q":"In which ocean is the Mariana Trench located?","a":"Pacific Ocean"},{"q":"What is the longest underwater mountain range in the world?","a":"Mid-Ocean Ridge"},{"q":"Which ocean volcano in Hawai'i is taller than Mount Everest when measured from its underwater base?","a":"Mauna Kea"},{"q":"What is an isolated underwater mountain of volcanic origin called?","a":"Seamount"},{"q":"What is a flat-topped seamount submerged underwater called?","a":"Guyot"},{"q":"What is the vast, flat, and deep plain on the ocean floor called?","a":"Abyssal Plain"},{"q":"What is the submerged, shallow edge of a continent extending into the ocean called?","a":"Continental Shelf"},{"q":"What feature marks the steep descent at the edge of a continent into deeper water?","a":"Continental Slope"},{"q":"What primary force generates surface ocean waves?","a":"Winds"},{"q":"What is the highest point of a wave called?","a":"Crest"},{"q":"What is the lowest point of a wave called?","a":"Trough"},{"q":"What term refers to the horizontal distance between two consecutive crests or troughs?","a":"Wavelength"},{"q":"What term describes the number of wave crests passing a fixed point per second?","a":"Wave Frequency"},{"q":"What giant ocean waves are primarily triggered by underwater earthquakes?","a":"Tsunamis"},{"q":"What is the maximum vertical height a tsunami reaches above sea level on shore called?","a":"Run-up height"},{"q":"What type of wave erosion is caused by the physical force of moving water against rock?","a":"Hydraulic action"},{"q":"What term describes the rhythmic rise and fall of ocean sea levels twice daily?","a":"Tides"},{"q":"What alternative term is used for high tide?","a":"Flood tide"},{"q":"What alternative term is used for low tide?","a":"Ebb tide"},{"q":"Which tide occurs when the Sun, Earth, and Moon align in a straight line?","a":"Spring tide"},{"q":"During which moon phases do spring tides take place?","a":"Full moon and new moon"},{"q":"Which tides occur when the Moon is at first and third quarter phases?","a":"Neap tides"},{"q":"Which Indian gulf features a tidal range up to 12 metres?","a":"Gulf of Khambhat"},{"q":"What is the total coastline length of India?","a":"11,098.81 kilometres"},{"q":"Name a major prospective tidal energy site in Gujarat, India.","a":"Gulf of Kutch"},{"q":"What apparent force caused by planetary rotation influences ocean currents?","a":"Coriolis force"},{"q":"Which warm ocean current flows toward Norway and keeps its waters ice-free?","a":"Gulf Stream"},{"q":"Which cold current flows along the eastern coast of Canada?","a":"Labrador Current"},{"q":"Why are regions where warm and cold currents mix ideal fishing grounds?","a":"They are rich in nutrients"},{"q":"What national initiative in India builds shelters and strengthens cyclone warning systems?","a":"National Cyclone Risk Mitigation Project"},{"q":"Which specialized Indian agency provides ocean information services and tsunami warnings?","a":"INCOIS"},{"q":"What system established by INCOIS and IMD forecasts coastal flooding from storms?","a":"Storm Surge Early Warning System"},{"q":"What handheld safety device transfers satellite emergency alerts to fishermen's phones?","a":"GEMINI"},{"q":"What does the letter 'G' stand for in the GEMINI device acronym?","a":"GAGAN"},{"q":"Which flagship Indian scheme finances GEMINI safety devices for marine fishermen?","a":"Pradhan Mantri Matsya Sampada Yojana"},{"q":"How many total pre-approved names exist in the North Indian Ocean cyclone naming list?","a":"169 names"},{"q":"How many member countries submit names for cyclones in the North Indian Ocean?","a":"13 countries"},{"q":"What term refers to the scientific measurement and mapping of underwater depth and topography?","a":"Bathymetry"},{"q":"What economic framework promotes sustainable utilization of ocean resources for economic growth?","a":"Blue Economy"},{"q":"How far offshore do sovereign territorial waters extend from a nation's baseline?","a":"12 nautical miles"},{"q":"What legal principle grants foreign vessels peaceful passage through another country's territorial sea?","a":"Innocent passage"},{"q":"How far from the baseline does a country's contiguous zone extend?","a":"24 nautical miles"},{"q":"What does the maritime acronym EEZ stand for?","a":"Exclusive Economic Zone"},{"q":"Up to what distance from the coastline does an Exclusive Economic Zone (EEZ) extend?","a":"200 nautical miles"},{"q":"Which international treaty governs rights and responsibilities regarding ocean use and maritime boundaries?","a":"UNCLOS"},{"q":"Which international regulations set navigation rules to prevent vessel collisions at sea?","a":"COLREGs"}]},{"book":"part2","num":2,"name":"Life on Earth","tag":"geo","subject":"Geography","cards":[{"q":"Do you know who prepared these flashcards for you?","a":"Yes, Gyanu AI By Rishi Sir."},{"q":"What does the Greek root word 'bios' mean?","a":"Life"},{"q":"What are large natural world regions defined by similar climatic conditions called?","a":"Biomes"},{"q":"What two main categories are biomes divided into?","a":"Terrestrial and aquatic"},{"q":"Which terrestrial biome is described as nature's giant green umbrella?","a":"Forest biome"},{"q":"Between which two latitudinal boundaries are tropical rainforests primarily located?","a":"23.5° N and 23.5° S"},{"q":"Which basin in South America contains the world's largest tropical rainforest?","a":"Amazon Basin"},{"q":"Why are tropical rainforests commonly referred to as 'gene banks'?","a":"Rich genetic biodiversity"},{"q":"What are temperate grasslands in North America called?","a":"Prairies"},{"q":"What are temperate grasslands in Asia called?","a":"Steppes"},{"q":"What is another name for tropical grasslands?","a":"Savannas"},{"q":"Which type of terrestrial biome receives the lowest precipitation?","a":"Desert biome"},{"q":"Which major hot desert is located in Africa?","a":"Sahara Desert"},{"q":"Which major cold desert is located in Asia?","a":"Gobi Desert"},{"q":"Where in Gujarat is one of the world's largest salt deserts located?","a":"Rann of Kutch"},{"q":"What is the coldest terrestrial biome on Earth?","a":"Tundra biome"},{"q":"What is the term for permanently frozen soil in tundra regions?","a":"Permafrost"},{"q":"Which low-growing plant types dominate the tundra biome?","a":"Mosses and lichens"},{"q":"Approximately what fraction of Earth's surface is covered by aquatic biomes?","a":"Three-fourths"},{"q":"Into what two primary categories are aquatic biomes divided?","a":"Freshwater and marine"},{"q":"Which aquatic biome category includes rivers, lakes, and wetlands?","a":"Freshwater biome"},{"q":"Which aquatic biome category includes oceans and coral reefs?","a":"Marine biome"},{"q":"Which organisms form the base level of a biome pyramid?","a":"Producers"},{"q":"Which group represents primary consumers in a biome pyramid?","a":"Herbivores"},{"q":"What term refers to the variety of life forms and ecosystems on Earth?","a":"Biodiversity"},{"q":"Which coastal mountain chain in western India is a key biodiversity hotspot?","a":"Western Ghats"},{"q":"What is India's first planned ecotourism destination?","a":"Thenmala"},{"q":"What does the name 'Thenmala' translate to in English?","a":"Honey Hill"},{"q":"In which state of India is Thenmala situated?","a":"Keralam"},{"q":"What are small forest patches protected by communities for religious reasons called?","a":"Sacred groves"},{"q":"What local term is used for sacred groves in Karnataka?","a":"Devarakadu"},{"q":"What local term is used for sacred groves in Maharashtra?","a":"Devrai"},{"q":"What does the abbreviation NTFP stand for?","a":"Non-timber forest produce"},{"q":"Which historical forest protection movement in Rajasthan was led by Amrita Devi?","a":"Bishnoi Movement"},{"q":"Which forest protection movement in Uttarakhand involved villagers hugging trees?","a":"Chipko Movement"},{"q":"What key Indian legislation protecting traditional forest rights is abbreviated as FRA?","a":"Forest Rights Act"},{"q":"In which year was the Forest Rights Act enacted in India?","a":"2006"},{"q":"Which tribal village in Maharashtra became famous for community-based forest management?","a":"Mendha Lekha"},{"q":"In which district of Maharashtra is Mendha Lekha located?","a":"Gadchiroli district"},{"q":"Which tribe primarily inhabits the village of Mendha Lekha?","a":"Gond tribe"},{"q":"What tribal principle in Mendha Lekha translates to 'our village, our rule'?","a":"Mawa Nate Mawa Raj"},{"q":"What local body makes collective forest governance decisions in Mendha Lekha?","a":"Gram Sabha"},{"q":"What term describes natural resources shared collectively by a community?","a":"Ecological commons"},{"q":"Which Indian government scheme promotes sustainable tourist destination development?","a":"Swadesh Darshan 2.0 Scheme"},{"q":"Which Ministry launched the Swadesh Darshan 2.0 Scheme?","a":"Ministry of Tourism"},{"q":"Which GI-tagged citrus fruit originates from Meghalaya's hills?","a":"Khasi Mandarin"},{"q":"Which GI-tagged forest-dependent pineapple is famous in Tripura?","a":"Tripura Queen Pineapple"},{"q":"Which forest biome is dominated by needle-leaf evergreen trees like pines and spruces?","a":"Taiga biome"},{"q":"Which forest biome features broadleaved trees that shed leaves seasonally?","a":"Temperate deciduous biome"},{"q":"Why are forests frequently referred to as the 'lungs of the Earth'?","a":"They produce oxygen"}]},{"book":"part2","num":3,"name":"Resistance and Resilience (1000–1700 CE)","tag":"his","subject":"History","cards":[{"q":"Do you know who prepared these flashcards for you?","a":"Yes, Gyanu AI By Rishi Sir."},{"q":"What is the capacity of a community to survive and adapt during hardship called?","a":"Resilience"},{"q":"What term describes actively opposing or challenging a threat to protect sovereignty?","a":"Resistance"},{"q":"In which year did Mahmūd of Ghaznī defeat the Hindu Shāhi ruler Jayapāla?","a":"1001 CE"},{"q":"Which Chaulukya queen defeated Muhammad Ghūrī at the Battle of Kasahrada in 1178?","a":"Queen Nāikī Devī"},{"q":"In which year did the Second Battle of Tarain take place?","a":"1192 CE"},{"q":"Which state was established in 1206 CE in northern India?","a":"Delhi Sultanate"},{"q":"In which year did the ascendancy of the Ahoms begin?","a":"1228 CE"},{"q":"Who was the prominent Kākatīya queen who reigned from 1262 to 1289 CE?","a":"Rūdramā Devī"},{"q":"Which Delhi Sultan captured Anhilwara and plundered the Somnath temple in 1298?","a":"Alauddin Khiljī"},{"q":"In which year did Alauddin Khiljī lay siege to Ranthambore?","a":"1301 CE"},{"q":"In which year did Alauddin Khiljī lay siege to Chittor?","a":"1303 CE"},{"q":"Who led the military expedition against the Yādavas of Devagiri in 1307?","a":"Malik Kāfūr"},{"q":"Which Sisodiā ruler took possession of Mewar around 1325 CE?","a":"Rāṇā Hammīr"},{"q":"In which year was the Vijayanagara Empire established?","a":"1336 CE"},{"q":"Who were the two founders of the Vijayanagara Empire?","a":"Harihara and Bukkā"},{"q":"Which Mewar ruler consolidated resistance by building a network of forts (1433–1468)?","a":"Mahārāṇā Kumbhā"},{"q":"In which year was the First Battle of Panipat fought?","a":"1526 CE"},{"q":"Who defeated Ibrāhim Lodī in the First Battle of Panipat?","a":"Bābur"},{"q":"In which year was the Battle of Khanua fought between Bābur and Rāṇā Sāngā?","a":"1527 CE"},{"q":"Which queen of Ullal defeated Portuguese naval forces in the 16th century?","a":"Rānī Abbakkā Chowṭā"},{"q":"In which year did Akbar lay siege to the fort at Chittor?","a":"1567 CE"},{"q":"Who was the ruler of Mewar during Akbar's siege of Chittor in 1567–1568?","a":"Rāṇā Udai Singh"},{"q":"In which year was the famous Battle of Haldighati fought?","a":"1576 CE"},{"q":"Which Mewar ruler fought against Mughal forces at Haldighati using guerrilla tactics?","a":"Mahārāṇā Pratāp"},{"q":"In which year was the Battle of Dewair fought near Udaipur?","a":"1582 CE"},{"q":"Which tribal community provided tactical and logistical support to Mahārāṇā Pratāp?","a":"Bhil community"},{"q":"Which local deity is depicted at the centre of Mewar's state emblem?","a":"Eklingji"},{"q":"What system under the Delhi Sultanate assigned land revenue to military commanders?","a":"Iqta system"},{"q":"What Mughal administrative system combined military rank with civil administration?","a":"Mansabdari system"},{"q":"In which year did the first Ahom–Mughal clash take place near Samdhara?","a":"1615 CE"},{"q":"Which Mughal commander captured the Ahom capital Garhgaon in 1662?","a":"Mīr Jumlā"},{"q":"In which year was the Battle of Saraighat fought?","a":"1671 CE"},{"q":"Who was the famous Ahom naval commander at the Battle of Saraighat?","a":"Lachit Borphukan"},{"q":"What were the light, fast boats used by the Ahom navy called?","a":"Bāchārī"},{"q":"What was the Ahom military-administrative system of organization called?","a":"Paik system"},{"q":"Who founded the spiritual movement of Sikhism in the late 15th century?","a":"Guru Nānak"},{"q":"Who authored the famous Telugu work Amukthamālyadā?","a":"Kṛiṣhṇadevarāya"},{"q":"What traditional Indian financial instrument was used for credit and monetary transfers?","a":"Hunḍī"},{"q":"Which major Western Indian port city was connected to trade routes passing through Mewar?","a":"Surat"},{"q":"What economic factor in river valleys attracted repeated foreign invasions?","a":"Surplus agrarian produce"},{"q":"Which mountain range provided strategic terrain for Mewar's guerrilla warfare?","a":"Aravalli Hills"},{"q":"Which Mughal Emperor made unsuccessful military advances against Mewar in 1605, 1608, and 1609?","a":"Jahāngīr"},{"q":"What type of warfare did Mahārāṇā Pratāp adopt against Mughal forces?","a":"Guerrilla warfare"},{"q":"Which Ahom king defied the Mughal treaty shortly after Mīr Jumlā's withdrawal?","a":"King Jayadhvaj Singha"},{"q":"Which dynasty ruled western Deccan from Devagiri and resisted the Delhi Sultanate?","a":"Yādava dynasty"},{"q":"Which eastern Deccan dynasty based in Warangal resisted the Delhi Sultanate?","a":"Kākatīya dynasty"},{"q":"Which dynasty ruled Karnataka and resisted the expansion of the Delhi Sultanate?","a":"Hoysāla dynasty"},{"q":"Which merchant group from western India became prominent in Indian Ocean trade?","a":"Gujarati merchants"},{"q":"What term describes a formal alliance of sovereign states or kingdoms formed for defense?","a":"Confederacy"}]},{"book":"part2","num":4,"name":"Governance and Public Policy","tag":"pol","subject":"Political Science","cards":[{"q":"Do you know who prepared these flashcards for you?","a":"Yes, Gyanu AI By Rishi Sir."},{"q":"What term describes institutions exercising political authority?","a":"Government"},{"q":"What process refers to decision-making, implementation, and monitoring for public welfare?","a":"Governance"},{"q":"Which democratic principle ensures government decisions are open and accessible?","a":"Transparency"},{"q":"Which principle means public officials are responsible for their actions?","a":"Accountability"},{"q":"Which principle states that everyone is equal before the law?","a":"Rule of Law"},{"q":"Which concept ensures every citizen has equal opportunities in governance?","a":"Inclusiveness"},{"q":"What is India's national motto taken from the Mundaka Upanishad?","a":"Satyamev Jayate"},{"q":"What does 'Satyamev Jayate' mean?","a":"Truth alone triumphs"},{"q":"What is the motto of the Supreme Court of India?","a":"Yato Dharmastato Jayah"},{"q":"What does 'Yato Dharmastato Jayah' mean?","a":"Where there is Dharma, victory"},{"q":"Which ancient Chola tradition symbol of righteous governance was placed in India's new Parliament?","a":"Sengol"},{"q":"In what year was the Sengol placed in the newly inaugurated Parliament building?","a":"2023"},{"q":"Which Prime Minister received the Sengol at midnight on August 15, 1947?","a":"Jawaharlal Nehru"},{"q":"Which ideal model of governance rooted in probity and compassion was visualised by Mahatma Gandhi?","a":"Ram Rajya"},{"q":"In Indian tradition, what was the foremost righteous duty of an ideal king called?","a":"Rajadharma"},{"q":"Which ancient text written by Kautilya discusses governance and statecraft?","a":"Arthashastra"},{"q":"Which Rigvedic assemblies discussed matters of governance and public welfare?","a":"Sabha and Samiti"},{"q":"On what date is National Good Governance Day celebrated in India?","a":"December 25th"},{"q":"What refers to using information technology by government to deliver public services?","a":"E-governance"},{"q":"What translates governance into planned action by turning public concerns into government decisions?","a":"Public policy"},{"q":"Why is a policy termed 'public policy'?","a":"Made for public benefit"},{"q":"What primary source of revenue usually funds public policies?","a":"Taxes"},{"q":"What cycle element allows public policy to be continuously evaluated and improved?","a":"Feedback loop"},{"q":"Who coordinates the implementation of government schemes at the district level?","a":"District Collector"},{"q":"Which sector provides technical know-how and innovation alongside government efforts?","a":"Private sector"},{"q":"What sets the overall direction and goal in public intervention?","a":"Policy"},{"q":"What translates policy goals into strategies and action areas?","a":"Programmes"},{"q":"What represents the concrete course of action delivering public services?","a":"Schemes"},{"q":"In the National Health Policy 2017, what is the primary overarching goal?","a":"Universal access to healthcare"},{"q":"What is the policy coordination exemplar for sports mentioned in the chapter?","a":"Khelo Bharat Niti 2025"},{"q":"What three branches make up the institutional structure of government?","a":"Legislature, Executive, Judiciary"},{"q":"Which department in local governance repairs damaged roads during heavy rain?","a":"Public Works Department"},{"q":"Which civic body clears drains and removes garbage during urban flooding?","a":"Municipal Corporation"},{"q":"What historical phenomenon introduced foreign governance models to many Asian and African societies?","a":"Colonialism"},{"q":"What foundational document guides modern Indian governance since independence?","a":"The Constitution of India"},{"q":"What feature ensures public resources are used wisely in governance?","a":"Effectiveness"},{"q":"What feature means the government actively addresses citizens' needs?","a":"Responsiveness"},{"q":"What major challenge to good governance spreads false information to citizens?","a":"Misinformation and fake news"},{"q":"What is essential for e-governance to be effective across all populations?","a":"Digital access and skills"},{"q":"Which non-governmental entities raise social concerns and build awareness in society?","a":"Civil society organisations"},{"q":"What role do ordinary citizens play in shaping public policy?","a":"Expressing concerns and feedback"},{"q":"What is the first stage in the public policy cycle?","a":"Problem identification"},{"q":"What follows policy formulation before a policy is put into action?","a":"Legislation and regulation framing"},{"q":"What process measures policy progress and identifies shortcomings during execution?","a":"Monitoring and evaluation"},{"q":"In the school case study, what policy was created to tackle plastic waste?","a":"Plastic-Free Campus Policy"},{"q":"In the hospital case study, what infrastructure improvement helped wheelchair users?","a":"Accessible ramps"},{"q":"What feature added to the hospital helped visually impaired patients navigate departments?","a":"Tactile paths and Braille"},{"q":"What document sets the foundational vision for education in modern India?","a":"National Education Policy"},{"q":"Good governance relies on a partnership between government and whom?","a":"Citizens"}]},{"book":"part2","num":5,"name":"Managing Your Personal Finances","tag":"eco","subject":"Economics","cards":[{"q":"Do you know who prepared these flashcards for you?","a":"Yes, Gyanu AI By Rishi Sir."},{"q":"What is the planning and management of an individual's money called?","a":"Personal finance"},{"q":"What is the starting point of personal finance?","a":"Income"},{"q":"What type of income does a teacher earn monthly?","a":"Salary"},{"q":"What type of income does a shopkeeper earn from a business?","a":"Profit"},{"q":"What type of income is earned from letting out property?","a":"Rent"},{"q":"What earnings do shareholders receive from securities?","a":"Dividends and interest"},{"q":"What is a written plan that aims to balance income and expenses?","a":"Budget"},{"q":"What is Step 1 in the budgeting process?","a":"Identify your expenses"},{"q":"What is Step 2 in the budgeting process?","a":"Set a savings goal"},{"q":"Comparing actual spending with your budget is which step in budgeting?","a":"Track your spending"},{"q":"What is Step 4 in the budgeting process?","a":"Review and adjust your budget"},{"q":"What term describes setting aside a part of one's income for future use?","a":"Savings"},{"q":"What term means putting savings into assets to generate returns?","a":"Investing"},{"q":"What economic term refers to the rise in prices of goods over time?","a":"Inflation"},{"q":"What term refers to how easily an asset can be converted into cash?","a":"Liquidity"},{"q":"What measures the real-world quantity of goods currency can buy?","a":"Purchasing power"},{"q":"What process reinvests earnings to generate additional earnings over time?","a":"Compounding"},{"q":"Why do earlier investments accumulate significantly higher money over time?","a":"Power of compounding"},{"q":"What safe investment option pays a fixed interest rate over a fixed period?","a":"Fixed deposit"},{"q":"Name a government-backed long-term saving scheme mentioned in the text.","a":"Public Provident Fund"},{"q":"What investment involves lending money to governments or companies for regular interest?","a":"Bonds"},{"q":"Debt securities issued by companies to raise capital from investors are called what?","a":"Corporate bonds"},{"q":"What do shares represent in a company?","a":"Ownership"},{"q":"What profit distribution might share owners receive besides price growth?","a":"Dividends"},{"q":"Which high-risk investment option offers high potential long-term returns?","a":"Stocks"},{"q":"What is the benchmark index of the Bombay Stock Exchange?","a":"BSE SENSEX"},{"q":"How many companies does the BSE SENSEX track?","a":"30 companies"},{"q":"What investment pools money from many investors into diversified assets?","a":"Mutual funds"},{"q":"Who manages the investments within a mutual fund?","a":"Professional fund managers"},{"q":"What strategy reduces investment risk by spreading money across different asset types?","a":"Portfolio diversification"},{"q":"What is the regular payment made to an insurance company called?","a":"Premium"},{"q":"Insurance operates primarily on what fundamental principle?","a":"Risk sharing"},{"q":"What insurance covers repair costs from vehicle accidents?","a":"Motor insurance"},{"q":"What insurance protects farmers against damages from natural disasters and pests?","a":"Crop insurance"},{"q":"What insurance protects farmers against financial loss due to animal disability or death?","a":"Cattle insurance"},{"q":"What term defines an amount of money owed to someone?","a":"Debt"},{"q":"Which investment factor refers to the chance of losing money?","a":"Risk"},{"q":"Which investment factor refers to the profit earned from an investment?","a":"Return"},{"q":"What factor describes the length of time money can remain invested?","a":"Time horizon"},{"q":"What level of return do lower-risk investments generally offer?","a":"Lower returns"},{"q":"What are compulsory payments made to the government to fund public services?","a":"Taxes"},{"q":"What type of tax is paid directly on income or profits?","a":"Direct tax"},{"q":"What type of tax is added to the price of goods and services?","a":"Indirect tax"},{"q":"What tax system imposes higher tax rates on higher incomes?","a":"Progressive taxation"},{"q":"What is the primary aim of progressive taxation?","a":"Reduce income inequality"},{"q":"Personal income tax is calculated on income earned during what period?","a":"Financial year"},{"q":"Income ranges taxed at specified rates are called what?","a":"Tax slabs"},{"q":"What fixed deduction can salaried employees subtract before calculating taxable income?","a":"Standard deduction"},{"q":"Which central body administers direct tax laws in India?","a":"Central Board of Direct Taxes"}]},{"book":"part2","num":6,"name":"From Ideas to Startups","tag":"eco","subject":"Economics","cards":[{"q":"Do you know who prepared these flashcards for you?","a":"Yes, Gyanu AI By Rishi Sir."},{"q":"What is the process of converting a potential idea into a business venture?","a":"Entrepreneurship"},{"q":"What is the money earned in business after paying all production and selling costs called?","a":"Profit"},{"q":"In what year was the Shri Mahila Griha Udyog Lijjat Papad venture established?","a":"1959"},{"q":"What was the initial starting capital gathered by the seven founders of Lijjat Papad?","a":"₹80"},{"q":"What does the Gujarati word 'lijjat' mean?","a":"Tasty"},{"q":"What type of traditional residential building in Mumbai consists of dense single-room units?","a":"Chawl"},{"q":"How many women members belonged to the Lijjat Papad cooperative by 2023?","a":"Over 45,000 members"},{"q":"What was the annual turnover of Lijjat Papad by the year 2023?","a":"₹1,600 crore"},{"q":"In what city did Mohan Singh Oberoi begin working as a hotel desk clerk?","a":"Shimla"},{"q":"What was Mohan Singh Oberoi's monthly salary when working as a desk clerk?","a":"₹50 a month"},{"q":"What bold financial step did Mohan Singh Oberoi take in 1934 to buy his first hotel?","a":"Mortgaged his wife's jewellery"},{"q":"What is a special loan used to buy property using collateral called?","a":"Mortgage"},{"q":"Which national honor was accorded to Mohan Singh Oberoi in 2001?","a":"Padma Bhushan"},{"q":"What written document serves as a blueprint explaining business goals and steps?","a":"Business plan"},{"q":"Which functional area of business handles hiring staff and resolving workplace conflicts?","a":"Human Resources"},{"q":"Which functional area of business manages budgeting, financial reporting, and cash flow?","a":"Finance and Accounting"},{"q":"Which functional area focuses on smooth day-to-day operations and production processes?","a":"Management and Operations"},{"q":"Which functional area is responsible for promotions, advertising, and driving customer sales?","a":"Marketing and Sales"},{"q":"What is the process of recording and tracking all money transactions in a business?","a":"Accounting"},{"q":"What term describes the goods, materials, and assets held by a business for resale or production?","a":"Inventory"},{"q":"Which financial statement records whether a business earned a profit or suffered a loss?","a":"Profit and loss account"},{"q":"Rent and oven equipment expenses in a bakery represent what category of costs?","a":"Fixed costs"},{"q":"Ingredients like flour and sugar represent what category of business expenses?","a":"Variable costs"},{"q":"Where does India rank globally in terms of startup ecosystem size?","a":"Third largest"},{"q":"What is a startup valued at over 1 billion US dollars called?","a":"Unicorn"},{"q":"Approximately how many unicorns were in India by 2025?","a":"Around 120"},{"q":"What sector refers to tech-driven digital payments and financial services?","a":"Fin-tech"},{"q":"What sector refers to startups developing innovative farming technology?","a":"Agri-tech"},{"q":"Which government initiative promotes innovation and startup growth across India?","a":"Startup India"},{"q":"Which Indian vision focuses on achieving complete national self-reliance through local innovation?","a":"Atmanirbhar Bharat"},{"q":"What target vision represents India becoming a developed nation by 2047?","a":"Viksit Bharat 2047"},{"q":"In the Jataka Tale, what object did the young man first sell for two coins?","a":"A dead mouse"},{"q":"Why did the shopkeeper purchase the dead mouse from the young man?","a":"To feed his cat"},{"q":"What did the young man offer the tired flower picker in exchange for flowers?","a":"Fruits and water"},{"q":"What storm debris did the young man clear and sell as firewood?","a":"Fallen branches"},{"q":"How much of his wealth did the wealthy young man give to the merchant out of gratitude?","a":"Half his fortune"},{"q":"In what year did Digambar and Govind Dandekar start selling ink powder?","a":"1931"},{"q":"Where did the Dandekar brothers establish their initial business?","a":"South Mumbai"},{"q":"What item did the Dandekar brothers reuse to distribute liquid ink?","a":"Recycled glass bottles"},{"q":"What essential task involves devoting money and time despite uncertainty of outcome?","a":"Taking risks"},{"q":"Which component of a business plan identifies the target user group for a product?","a":"Potential customers"},{"q":"Which business plan component assesses operational threats and financial losses?","a":"Challenges and risks"},{"q":"What term defines total money coming into a business from sales?","a":"Revenue"},{"q":"What term defines all money spent by a business to maintain operations?","a":"Expenses"},{"q":"Name one major Indian city recognized as a key startup hub.","a":"Bengaluru"},{"q":"What sector refers to startups focusing on digital healthcare technologies?","a":"Health-tech"},{"q":"What sector refers to startups providing online retail shopping services?","a":"E-commerce"},{"q":"What ownership structure ensures equal partnership and profit sharing in Lijjat?","a":"Cooperative society"},{"q":"What document guides decision-making and helps prioritize business startup tasks?","a":"Business plan"}]}]}};
+const TOTAL_ALL_CARDS = 750;
+const KEY_STATE = 'gyanu_cbse9_sst_fc_v1';
+
+let stateMap = {};
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY_STATE) || '{}');
+  if (saved && typeof saved === 'object') stateMap = saved;
+} catch (e) {}
+
+let activeBook = 'part1';
+let activeChIdx = 0;
+let activeFilter = 'all';
+let currentDeck = [];
+let curIdx = 0;
+let isFlipped = false;
+let autoVoice = false;
+let focusMode = false;
+let cardScale = 1.0;
+
+function saveState() {
+  try { localStorage.setItem(KEY_STATE, JSON.stringify(stateMap)); } catch (e) {}
+}
+
+function toggleFocusMode() {
+  focusMode = !focusMode;
+  document.body.classList.toggle('focus-mode', focusMode);
+  const btn = document.getElementById('focusBtn');
+  btn.classList.toggle('focus-active', focusMode);
+  btn.textContent = focusMode ? '✕ सामान्य व्यू' : '⛶ फोकस मोड';
+}
+
+function changeScale(d) {
+  cardScale = Math.max(0.8, Math.min(1.35, +(cardScale + d).toFixed(2)));
+  document.documentElement.style.setProperty('--card-scale', cardScale);
+}
+
+function toggleAutoVoice() {
+  autoVoice = !autoVoice;
+  const btn = document.getElementById('voiceBtn');
+  btn.classList.toggle('on', autoVoice);
+  btn.textContent = autoVoice ? '🔊 Auto-Voice: ON' : '🔊 Auto-Voice: OFF';
+  if (autoVoice) speakCurrent(isFlipped ? 'a' : 'q');
+  else stopSpeech();
+}
+
+function stopSpeech() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+
+function speakText(txt) {
+  if (!('speechSynthesis' in window) || !txt) return;
+  stopSpeech();
+  const u = new SpeechSynthesisUtterance(txt);
+  u.lang = 'en-IN';
+  u.rate = 0.96;
+  const voices = window.speechSynthesis.getVoices();
+  const enIn = voices.find(v => v.lang && v.lang.toLowerCase().includes('en-in')) ||
+               voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+  if (enIn) u.voice = enIn;
+  window.speechSynthesis.speak(u);
+}
+
+function speakCurrent(side) {
+  if (!currentDeck.length) return;
+  const item = currentDeck[curIdx];
+  speakText(side === 'a' ? item.a : item.q);
+}
+
+function switchBook(bKey) {
+  stopSpeech();
+  activeBook = bKey;
+  activeChIdx = 0;
+  activeFilter = 'all';
+  document.getElementById('tab_part1').classList.toggle('active', bKey === 'part1');
+  document.getElementById('tab_part2').classList.toggle('active', bKey === 'part2');
+  updateFilterBtns();
+  renderChapters();
+  buildDeck();
+}
+
+function renderChapters() {
+  const chs = DATA[activeBook].chapters;
+  document.getElementById('chaptersStrip').innerHTML = chs.map((ch, idx) => {
+    let doneCnt = 0;
+    ch.cards.forEach((_, i) => {
+      if (stateMap[`${activeBook}_${ch.num}_${i}`] === 'done') doneCnt++;
+    });
+    return `
+      <button class="ch-pill ${idx === activeChIdx ? 'active' : ''}" onclick="selectChapter(${idx})">
+        Ch.${ch.num}: ${ch.name}
+        <span class="ch-mini-badge">${doneCnt}/${ch.cards.length}</span>
+      </button>
+    `;
+  }).join('');
+}
+
+function selectChapter(idx) {
+  stopSpeech();
+  activeChIdx = idx;
+  activeFilter = 'all';
+  updateFilterBtns();
+  renderChapters();
+  buildDeck();
+}
+
+function updateFilterBtns() {
+  ['all', 'unread', 'review', 'done'].forEach(f => {
+    document.getElementById('flt_' + f).classList.toggle('active', f === activeFilter);
+  });
+}
+
+function setFilter(f) {
+  stopSpeech();
+  activeFilter = f;
+  updateFilterBtns();
+  buildDeck();
+}
+
+function updateProgressAndCounts() {
+  const ch = DATA[activeBook].chapters[activeChIdx];
+  let cAll = ch.cards.length, cDone = 0, cRev = 0, cUnread = 0;
+  ch.cards.forEach((_, i) => {
+    const st = stateMap[`${activeBook}_${ch.num}_${i}`];
+    if (st === 'done') cDone++;
+    else if (st === 'review') cRev++;
+    else cUnread++;
+  });
+
+  const chPct = cAll ? Math.round((cDone / cAll) * 100) : 0;
+  document.getElementById('chProgTxt').textContent = `📘 Ch.${ch.num}: ${cDone} / ${cAll} Mastered`;
+  document.getElementById('chProgPct').textContent = `${chPct}%`;
+  document.getElementById('chProgFill').style.width = `${chPct}%`;
+
+  const allDone = Object.values(stateMap).filter(v => v === 'done').length;
+  const allPct = Math.min(100, Math.round((allDone / TOTAL_ALL_CARDS) * 100));
+  document.getElementById('allProgTxt').textContent = `🏆 Total Portal: ${allDone} / ${TOTAL_ALL_CARDS} Mastered`;
+  document.getElementById('allProgPct').textContent = `${allPct}%`;
+  document.getElementById('allProgFill').style.width = `${allPct}%`;
+
+  document.getElementById('flt_all').textContent = `📚 All (${cAll})`;
+  document.getElementById('flt_unread').textContent = `🆕 Unread (${cUnread})`;
+  document.getElementById('flt_review').textContent = `🔁 फिर से पढ़ें (${cRev})`;
+  document.getElementById('flt_done').textContent = `✅ याद हो गया (${cDone})`;
+}
+
+function buildDeck() {
+  const ch = DATA[activeBook].chapters[activeChIdx];
+  let list = ch.cards.map((c, idx) => ({
+    ...c,
+    key: `${activeBook}_${ch.num}_${idx}`,
+    origNum: idx + 1
+  }));
+
+  if (activeFilter === 'unread') list = list.filter(x => !stateMap[x.key]);
+  else if (activeFilter === 'review') list = list.filter(x => stateMap[x.key] === 'review');
+  else if (activeFilter === 'done') list = list.filter(x => stateMap[x.key] === 'done');
+
+  currentDeck = list;
+  curIdx = 0;
+  isFlipped = false;
+  updateProgressAndCounts();
+  renderCard();
+}
+
+function shuffleDeck() {
+  for (let i = currentDeck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [currentDeck[i], currentDeck[j]] = [currentDeck[j], currentDeck[i]];
+  }
+  curIdx = 0;
+  isFlipped = false;
+  renderCard();
+}
+
+function renderCard() {
+  const deckArea = document.getElementById('deckArea');
+  const emptyEl = document.getElementById('emptyState');
+
+  if (!currentDeck.length) {
+    deckArea.style.display = 'none';
+    emptyEl.style.display = 'block';
+    document.getElementById('cardCounter').textContent = '0 / 0';
+    return;
+  }
+
+  deckArea.style.display = 'block';
+  emptyEl.style.display = 'none';
+
+  const item = currentDeck[curIdx];
+  const ch = DATA[activeBook].chapters[activeChIdx];
+  const st = stateMap[item.key] || 'new';
+
+  const fc = document.getElementById('flashcard');
+  fc.classList.toggle('flipped', isFlipped);
+
+  document.getElementById('frontTag').textContent = `❓ ${ch.subject.toUpperCase()} • CARD #${item.origNum}`;
+  document.getElementById('qText').textContent = item.q;
+  document.getElementById('aText').textContent = item.a;
+  document.getElementById('cardCounter').textContent = `Card ${curIdx + 1} / ${currentDeck.length}`;
+
+  const pillTxt = st === 'done' ? '✅ याद हो गया' : (st === 'review' ? '🔁 फिर से पढ़ें' : '🆕 New');
+  const pillCls = 'status-pill ' + (st === 'done' ? 'st-done' : (st === 'review' ? 'st-rev' : 'st-new'));
+  const pf = document.getElementById('statusPillFront');
+  const pb = document.getElementById('statusPillBack');
+  pf.textContent = pillTxt; pf.className = pillCls;
+  pb.textContent = pillTxt; pb.className = pillCls;
+
+  document.getElementById('prevBtn').disabled = curIdx <= 0;
+  document.getElementById('nextBtn').disabled = curIdx >= currentDeck.length - 1;
+
+  if (autoVoice) speakCurrent(isFlipped ? 'a' : 'q');
+}
+
+function flipCard() {
+  if (!currentDeck.length) return;
+  isFlipped = !isFlipped;
+  document.getElementById('flashcard').classList.toggle('flipped', isFlipped);
+  if (autoVoice) speakCurrent(isFlipped ? 'a' : 'q');
+}
+
+function markCard(status) {
+  if (!currentDeck.length) return;
+  const item = currentDeck[curIdx];
+  stateMap[item.key] = status;
+  saveState();
+  updateProgressAndCounts();
+  renderChapters();
+
+  if (activeFilter !== 'all') {
+    currentDeck.splice(curIdx, 1);
+    if (curIdx >= currentDeck.length) curIdx = Math.max(0, currentDeck.length - 1);
+    isFlipped = false;
+    renderCard();
+  } else {
+    if (curIdx < currentDeck.length - 1) {
+      curIdx++;
+      isFlipped = false;
+      renderCard();
+    } else {
+      isFlipped = false;
+      renderCard();
+    }
+  }
+}
+
+function nextCard() {
+  if (curIdx < currentDeck.length - 1) {
+    curIdx++;
+    isFlipped = false;
+    renderCard();
+  }
+}
+
+function prevCard() {
+  if (curIdx > 0) {
+    curIdx--;
+    isFlipped = false;
+    renderCard();
+  }
+}
+
+/* Mobile Swipe & Keyboard Shortcuts */
+let startX = 0;
+const stage = document.getElementById('cardStage');
+stage.addEventListener('touchstart', e => { startX = e.changedTouches[0].screenX; }, { passive: true });
+stage.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].screenX - startX;
+  if (Math.abs(dx) > 48) {
+    if (dx < 0) nextCard();
+    else prevCard();
+  }
+}, { passive: true });
+
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space') { e.preventDefault(); flipCard(); }
+  else if (e.key === 'ArrowRight') nextCard();
+  else if (e.key === 'ArrowLeft') prevCard();
+});
+
+renderChapters();
+buildDeck();
+</script>
+</body>
+</html>
